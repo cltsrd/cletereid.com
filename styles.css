@@ -1901,6 +1901,10 @@ html.privacy-page {
         align-self: center;
     }
 
+    .home-cta .primary-cta {
+        align-self: center;
+    }
+
     footer {
         gap: 0.25rem;
         align-items: center;
@@ -2015,7 +2019,9 @@ html.privacy-page {
         margin: 0;
     }
 
-    #home-main .primary-cta {
+    #home-main .primary-cta,
+    #video-main .primary-cta,
+    #video-portfolio-main .primary-cta {
         margin-left: auto;
         margin-right: auto;
         display: table;
