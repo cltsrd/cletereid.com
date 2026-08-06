@@ -7,6 +7,13 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
+// Honeypot: bots often fill hidden fields; treat as success without sending
+$honeypot = isset($_POST["website"]) ? trim($_POST["website"]) : "";
+if ($honeypot !== "") {
+    header("Location: thanks.html");
+    exit;
+}
+
 // Get form data and sanitize
 $name = isset($_POST["name"]) ? trim(htmlspecialchars($_POST["name"])) : "";
 $email = isset($_POST["email"]) ? trim(htmlspecialchars($_POST["email"])) : "";
@@ -47,4 +54,3 @@ if ($mail_sent) {
 }
 exit;
 ?>
-

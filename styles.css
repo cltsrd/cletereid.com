@@ -1488,6 +1488,17 @@ footer a {
     gap: 0.45rem;
 }
 
+.hp-field {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
 .field label {
     font-family: "titular", sans-serif;
     font-weight: 700;
@@ -2697,5 +2708,213 @@ iframe {
     #back-to-top svg {
         width: 1.25rem;
         height: 1.25rem;
+    }
+}
+
+/* —— Service choice landing —— */
+body.landing-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.landing-main {
+    width: 100%;
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.landing-brand {
+    font-family: "titular", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-dark);
+    margin: 0 0 0.75rem 0;
+}
+
+.landing-heading {
+    font-family: "titular", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    line-height: 1.2;
+    margin: 0 0 2.5rem 0;
+    color: var(--color-dark);
+}
+
+.service-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.service-choice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.75rem 2rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.service-choice:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-button-hover);
+    color: inherit;
+    text-decoration: none;
+}
+
+.service-choice:active {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-button-active);
+}
+
+.service-choice--video,
+.service-choice--video:hover {
+    color: var(--color-cream);
+    text-decoration: none;
+}
+
+.service-choice--web,
+.service-choice--web:hover {
+    color: var(--color-dark);
+    text-decoration: none;
+}
+
+.service-choice-label {
+    font-family: "titular", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.choice-arrow {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    transition: transform var(--transition-base);
+}
+
+.service-choice:hover .choice-arrow {
+    transform: translateX(4px);
+}
+
+.service-choice--video {
+    background-image: var(--bg-red);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: var(--color-cream);
+}
+
+.service-choice--web {
+    background-image: var(--bg-white);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: var(--color-dark);
+}
+
+/* —— Video page —— */
+.video-sample {
+    margin: 0 0 2rem 0;
+}
+
+.video-embed {
+    position: relative;
+    width: 100%;
+    max-width: 56rem;
+    aspect-ratio: 16 / 9;
+    background-color: var(--color-black);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.video-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.video-sample figcaption {
+    margin-top: 0.75rem;
+    font-size: clamp(0.9rem, 1.1vw, 1rem);
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.video-pricing {
+    margin: 2rem 0;
+}
+
+.video-pricing .pricing-card {
+    max-width: 28rem;
+}
+
+@media (min-width: 700px) {
+    .service-choices {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .service-choice {
+        flex: 1 1 0;
+        min-height: 10rem;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 2rem 2.25rem;
+    }
+
+    .service-choice-label {
+        text-align: left;
+    }
+
+    .choice-arrow {
+        align-self: flex-end;
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+}
+
+@media (max-width: 699px) {
+    .landing-main {
+        padding: 2rem 1.25rem;
+    }
+
+    .landing-heading {
+        margin-bottom: 1.75rem;
+    }
+
+    .service-choice {
+        padding: 1.4rem 1.5rem;
+    }
+}
+
+@media (max-width: 961px) {
+    .video-embed {
+        max-width: 100%;
+    }
+
+    .video-pricing .pricing-card {
+        max-width: 34rem;
+        margin-left: auto;
+        margin-right: auto;
     }
 }

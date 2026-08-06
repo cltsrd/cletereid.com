@@ -21,7 +21,7 @@ function getFocusableElements() {
     
     const selectors = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
     focusableElements = Array.from(modalDialog.querySelectorAll(selectors)).filter(
-        el => !el.hasAttribute('disabled') && el.offsetParent !== null
+        el => !el.hasAttribute('disabled') && el.offsetParent !== null && !el.closest('.hp-field')
     );
     firstFocusableElement = focusableElements[0];
     lastFocusableElement = focusableElements[focusableElements.length - 1];

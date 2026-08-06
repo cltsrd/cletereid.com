@@ -9,10 +9,10 @@
 		<meta property="og:title" content="Clete Reid | Pricing">
 		<meta property="og:description" content="Web developer in the Atlanta, GA area building fast, fully custom websites for small businesses and personal projects. No templates or site builders—just clean, custom code. Optional custom CMS add-on available.">
         <meta property="og:type" content="website">
-        <meta property="og:url" content="https://cletereid.com/pricing.html">
+        <meta property="og:url" content="https://cletereid.com/web/pricing.html">
         <meta property="og:image" content="https://cletereid.com/images/og_image.webp">
-        <meta property="og:site_name" content="Clete Reid Web Development">
-        <link rel="canonical" href="https://cletereid.com/pricing.html">
+        <meta property="og:site_name" content="Clete Reid Media">
+        <link rel="canonical" href="https://cletereid.com/web/pricing.html">
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -21,8 +21,8 @@
         <link rel="sitemap" type="application/xml" href="/sitemap.xml">
         <link rel="preload" href="https://use.typekit.net/qij6pyr.css" as="style">
         <link rel="stylesheet" href="https://use.typekit.net/qij6pyr.css">
-        <link href="styles.css?v=2.0" rel="stylesheet" media="screen">
-        <script src="script.js" defer></script>
+        <link href="../styles.css?v=2.2" rel="stylesheet" media="screen">
+        <script src="../script.js" defer></script>
     </head>
     <body>
         <a href="#pricing-main" class="skip-link">Skip to main content</a>
@@ -35,7 +35,7 @@
                     </a>
                 </section>
                 <section id="polaroid-card">
-                    <img src="images/polaroid.webp" alt="Polaroid of Clete Reid">
+                    <img src="../images/polaroid.webp" alt="Polaroid of Clete Reid">
                 </section>
                 <section id="links-card" class="square-card">
                     <div id="links-top">
@@ -47,6 +47,7 @@
                         </button>
                     </div>
                     <nav id="site-nav" class="site-nav">
+                        <a href="../"><svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="18" rx="1"/><rect x="13" y="3" width="8" height="18" rx="1"/></svg> Services</a>
                         <a href="index.html"><svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a>
                         <a href="portfolio.html"><svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Portfolio</a>
                         <a href="pricing.html" class="active"><svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Pricing</a>
@@ -177,16 +178,16 @@
 
         <footer>
             <div class="footer-copyright">
-                <small>©2026 Clete Reid Web Development LLC</small>
-                <img src="images/square_logo_600x600.webp" alt="Clete Reid Web Development" class="footer-logo">
+                <small>©2026 Clete Reid Media LLC</small>
+                <img src="../images/square_logo_600x600.webp" alt="Clete Reid Media" class="footer-logo">
             </div>
             <a href="#" class="privacy-trigger">Privacy Policy</a>
             <div class="footer-social">
                 <a href="https://github.com/cltsrd" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link">
-                    <img src="images/github_icon.svg" alt="" class="social-icon">
+                    <img src="../images/github_icon.svg" alt="" class="social-icon">
                 </a>
                 <a href="https://t.me/crwdllc" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="social-link">
-                    <img src="images/telegram_icon.svg" alt="" class="social-icon">
+                    <img src="../images/telegram_icon.svg" alt="" class="social-icon">
                 </a>
             </div>
         </footer>
@@ -197,7 +198,7 @@
                 <header id="modal-header">
                     <h2 id="contact-title">Contact me, and I'll get back to you shortly.</h2>
                 </header>
-                <form class="modal-form" action="contact.php" method="post">
+                <form class="modal-form" action="../contact.php" method="post">
                     <div class="field">
                         <label for="name">Name</label>
                         <input id="name" name="name" type="text" required>
@@ -209,6 +210,10 @@
                     <div class="field">
                         <label for="message">Project Details</label>
                         <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
                     </div>
                     <button id="modal-submit" class="modal-submit" type="submit">Send Message</button>
                 </form>
