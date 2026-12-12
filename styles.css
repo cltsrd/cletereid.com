@@ -110,6 +110,8 @@ h3,
 .site-nav,
 .primary-cta,
 .modal-submit,
+.subheading,
+.project-meta,
 .pricing-range,
 .alert-icon,
 .project-live-link,
@@ -146,6 +148,12 @@ main p {
     font-size: clamp(1.125rem, 1.3vw, 1.25rem);
     line-height: 1.6;
     margin: 0 0 1.25rem 0;
+}
+
+/* The line under a page title */
+main p.subheading {
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    line-height: 1.35;
 }
 
 main a {
@@ -571,6 +579,7 @@ footer a {
 
 .site-nav a {
     font-size: clamp(1.26rem, 1.74vw, 1.8rem);
+    letter-spacing: 0.12em;
     position: relative;
     display: flex;
     align-items: center;
@@ -1124,10 +1133,8 @@ footer a {
 }
 
 .project-meta {
-    font-size: clamp(1rem, 1.2vw, 1.1rem);
-    text-transform: uppercase;
-    letter-spacing: 0.10em;
-    opacity: 0.9;
+    font-size: clamp(1.2rem, 1.6vw, 1.35rem);
+    line-height: 1.35;
     margin-top: 0.4rem;
 }
 
