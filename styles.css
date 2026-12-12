@@ -362,7 +362,8 @@ footer a {
 .refactor-card,
 .payment-banner,
 .pricing-card--business,
-.compare-block--dark {
+.compare-block--dark,
+.service-choice--black {
     background-image: var(--bg-black);
     background-size: cover;
     background-repeat: no-repeat;
@@ -1061,7 +1062,10 @@ footer a {
 .portfolio-alert {
     --stripe: 8px;
     border-left: var(--stripe) solid transparent;
-    background: linear-gradient(var(--color-orange) 0 0) left / var(--stripe) 100% no-repeat border-box rgba(245, 239, 230, 0.97);
+    background:
+        linear-gradient(var(--color-orange) 0 0) left / var(--stripe) 100% no-repeat border-box,
+        var(--bg-black) center / cover no-repeat border-box;
+    color: var(--color-cream);
     padding: 1.5rem 1.5rem 1.35rem;
     width: calc((100% - 2.5rem) / 2);
     margin-bottom: 2.5rem;
@@ -1702,8 +1706,7 @@ body.landing-page {
 }
 
 .service-choices {
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: 1.25rem;
     width: 100%;
 }
@@ -1729,7 +1732,9 @@ body.landing-page {
 }
 
 .service-choice--orange,
-.service-choice--orange:hover {
+.service-choice--orange:hover,
+.service-choice--black,
+.service-choice--black:hover {
     color: var(--color-cream);
 }
 
@@ -1744,6 +1749,13 @@ body.landing-page {
     text-align: left;
 }
 
+.service-choice-note {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+    color: var(--color-orange);
+}
+
 .choice-arrow {
     flex-shrink: 0;
     width: 1.5rem;
@@ -1753,6 +1765,13 @@ body.landing-page {
 
 .service-choice:hover .choice-arrow {
     transform: translateX(4px);
+}
+
+/* —— Pages under construction —— */
+.landing-main .portfolio-alert {
+    width: min(34rem, 100%);
+    margin-bottom: 1.5rem;
+    text-align: left;
 }
 
 /* —— Video page —— */
@@ -1791,12 +1810,11 @@ body.landing-page {
 
 @media (min-width: 700px) {
     .service-choices {
-        flex-direction: row;
-        align-items: stretch;
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 1fr;
     }
 
     .service-choice {
-        flex: 1 1 0;
         min-height: 10rem;
         flex-direction: column;
         align-items: flex-start;
