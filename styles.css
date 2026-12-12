@@ -252,6 +252,18 @@ main .primary-cta {
     box-shadow: var(--shadow-card);
 }
 
+/* For a photo that's wider than it is tall */
+.milton-figure--wide {
+    width: 30rem;
+    align-self: center;
+}
+
+.milton-figure--wide .milton-image {
+    flex: none;
+    height: auto;
+    aspect-ratio: 3 / 2;
+}
+
 .milton-figure figcaption {
     margin-top: 0.75rem;
     font-size: clamp(0.95rem, 1.1vw, 1.05rem);
@@ -1854,6 +1866,10 @@ body.landing-page {
     .milton-figure {
         width: 17rem;
     }
+
+    .milton-figure--wide {
+        width: 22rem;
+    }
 }
 
 /* Tablets and phones: stacked header with a menu button */
@@ -2023,6 +2039,10 @@ body.landing-page {
         aspect-ratio: 3 / 4;
     }
 
+    .milton-figure--wide {
+        width: 18rem;
+    }
+
     .video-sample {
         max-width: none;
         padding: 1.5rem;
@@ -2140,6 +2160,10 @@ body.landing-page {
         max-width: 22rem;
         margin: 0 auto;
         align-self: center;
+    }
+
+    .milton-figure--wide {
+        max-width: none;
     }
 
     .home-cta .primary-cta,
