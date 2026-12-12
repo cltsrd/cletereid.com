@@ -203,11 +203,23 @@ main li + li {
     gap: 0.85rem;
 }
 
-.focus-list .list-icon {
+/* Icons live in images/icons.svg and take the text color around them */
+.nav-icon,
+.list-icon,
+.benefit-icon,
+.feature-icon {
     flex-shrink: 0;
-    margin-top: 0.3rem !important;
-    opacity: 0.8;
+    width: 1.6rem;
+    height: 1.6rem;
 }
+
+.list-icon,
+.benefit-icon,
+.feature-icon,
+main li::marker {
+    color: var(--color-orange);
+}
+
 
 main .primary-cta {
     margin-top: 1.4rem;
@@ -582,22 +594,13 @@ footer a {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 0.85rem;
-    padding: 0.1rem 0.5rem;
+    gap: clamp(0.9rem, 1.5vw, 1.4rem);
+    padding: 0.1rem 0;
+    white-space: nowrap;
     line-height: 1.1;
     text-align: left;
     cursor: pointer;
     transition: transform var(--transition-base), text-shadow var(--transition-base);
-}
-
-.nav-icon {
-    flex-shrink: 0;
-    opacity: 0.8;
-    transition: opacity var(--transition-base);
-}
-
-.site-nav a:hover .nav-icon {
-    opacity: 1;
 }
 
 .site-nav a:hover {
@@ -617,7 +620,6 @@ footer a {
 
 #links-card .site-nav a.active .nav-icon {
     color: var(--color-orange);
-    opacity: 1;
 }
 
 .nav-toggle {
@@ -907,12 +909,6 @@ footer a {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-}
-
-.benefit-icon,
-.feature-icon {
-    flex-shrink: 0;
-    opacity: 0.9;
 }
 
 .benefit-card p {
@@ -1905,6 +1901,7 @@ body.landing-page {
 
     .site-nav a {
         width: 100%;
+        gap: 1.2rem;
         padding: 0.7rem 0;
         font-size: 1.38rem;
     }
