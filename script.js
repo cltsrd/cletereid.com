@@ -60,16 +60,55 @@ function initModal(name, closeButtonId) {
     });
 }
 
-// The browser validates the fields first, so this only runs for a valid form
+// The browser validates the fields first, so this only runs for a valid form.
+// contact.php redirects to thanks.html when the message is sent; anything else is a failure.
 function initContactForm() {
     const form = document.querySelector("#contact-dialog form");
     if (!form) return;
 
-    form.addEventListener("submit", () => {
-        const submitButton = document.getElementById("modal-submit");
-        submitButton.disabled = true;
-        submitButton.classList.add("loading");
-        submitButton.textContent = "Sending...";
+    const submitButton = document.getElementById("modal-submit");
+    const submitLabel = submitButton.textContent;
+    let openedAt = null;
+
+    document.querySelectorAll(".contact-trigger").forEach((el) =>
+        el.addEventListener("click", () => {
+            openedAt ??= Date.now();
+        })
+    );
+
+    function setSending(isSending) {
+        submitButton.disabled = isSending;
+        submitButton.classList.toggle("loading", isSending);
+        submitButton.textContent = isSending ? "Sending..." : submitLabel;
+    }
+
+    function showError() {
+        const error = document.createElement("p");
+        error.className = "form-error";
+        error.setAttribute("role", "alert");
+        error.innerHTML = `Sorry, your message didn't send. Everything you typed is still here, so please try again, or email me at <a href="mailto:hello@cletereid.com">hello@cletereid.com</a>.`;
+        submitButton.before(error);
+        submitButton.focus();
+        error.scrollIntoView({ block: "nearest" });
+    }
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        form.querySelector(".form-error")?.remove();
+        setSending(true);
+
+        // contact.php uses this to turn away bots that skip the page or fill it in instantly
+        const data = new FormData(form);
+        data.append("seconds_open", Math.floor((Date.now() - openedAt) / 1000));
+
+        try {
+            const response = await fetch(form.action, { method: "POST", body: data });
+            if (!response.ok || !response.url.includes("/thanks")) throw new Error("Message not sent");
+            window.location.href = response.url;
+        } catch {
+            setSending(false);
+            showError();
+        }
     });
 }
 

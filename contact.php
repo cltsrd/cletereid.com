@@ -14,6 +14,14 @@ if ($honeypot !== "") {
     exit;
 }
 
+// script.js adds the number of seconds the form was open. Bots that post straight to
+// this file don't send it, and nobody writes a real message in under 3 seconds.
+$seconds_open = isset($_POST["seconds_open"]) ? $_POST["seconds_open"] : "";
+if (!is_numeric($seconds_open) || $seconds_open < 3) {
+    header("Location: index.html?error=not_sent");
+    exit;
+}
+
 // Get form data and sanitize
 $name = isset($_POST["name"]) ? trim(htmlspecialchars($_POST["name"])) : "";
 $email = isset($_POST["email"]) ? trim(htmlspecialchars($_POST["email"])) : "";

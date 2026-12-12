@@ -458,6 +458,19 @@ footer a {
     outline-offset: 3px;
 }
 
+.form-error {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-small);
+    background-color: rgba(230, 85, 13, 0.14);
+    line-height: 1.5;
+}
+
+.form-error a {
+    color: var(--color-teal);
+    text-decoration: underline;
+}
+
 .modal-submit.loading {
     opacity: 0.7;
     cursor: not-allowed;
