@@ -1360,6 +1360,32 @@ footer a {
     opacity: 1;
 }
 
+.live-frame {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+}
+
+/* Wide screens: render the site at desktop width, then shrink it to fit the card.
+   Below 962px the iframe keeps its real width, so the site shows its mobile layout. */
+@media (min-width: 962px) {
+    .live-frame {
+        overflow: hidden;
+    }
+
+    .project-live-preview .live-iframe {
+        /* --preview-scale is set by initPreviewScale() in script.js */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1366px;
+        max-width: none;
+        height: calc(100% / var(--preview-scale, 0.45));
+        transform: scale(var(--preview-scale, 0.45));
+        transform-origin: 0 0;
+    }
+}
+
 
 #contact-modal,
 #privacy-modal {
