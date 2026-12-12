@@ -22,10 +22,10 @@ if (!is_numeric($seconds_open) || $seconds_open < 3) {
     exit;
 }
 
-// Get form data and sanitize
-$name = isset($_POST["name"]) ? trim(htmlspecialchars($_POST["name"])) : "";
-$email = isset($_POST["email"]) ? trim(htmlspecialchars($_POST["email"])) : "";
-$message = isset($_POST["message"]) ? trim(htmlspecialchars($_POST["message"])) : "";
+// Get form data. The email is plain text, so nothing needs HTML escaping.
+$name = isset($_POST["name"]) ? trim($_POST["name"]) : "";
+$email = isset($_POST["email"]) ? trim($_POST["email"]) : "";
+$message = isset($_POST["message"]) ? trim($_POST["message"]) : "";
 
 // Validate required fields
 if (empty($name) || empty($email) || empty($message)) {
@@ -42,6 +42,19 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 // Prepare email
 $to = "hello@cletereid.com";
 $subject = "Contact Form Submission from " . $name;
+
+// Flag wording that spam bots reuse. These still arrive, in case a real person writes the same thing.
+$spam_patterns = [
+    '/contact me by email\W+clete reid/iu',
+    '/\b(send|add) me\b[^.]{0,40}\b(news|updates)\b/iu',
+];
+foreach ($spam_patterns as $pattern) {
+    if (preg_match($pattern, $message)) {
+        $subject = "[Possible spam] " . $subject;
+        break;
+    }
+}
+
 $email_message = "Name: " . $name . "\n";
 $email_message .= "Email: " . $email . "\n\n";
 $email_message .= "Message:\n" . $message . "\n";
@@ -49,6 +62,7 @@ $email_message .= "Message:\n" . $message . "\n";
 // Email headers
 $headers = "From: " . $email . "\r\n";
 $headers .= "Reply-To: " . $email . "\r\n";
+$headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 $headers .= "X-Mailer: PHP/" . phpversion();
 
 // Send email
