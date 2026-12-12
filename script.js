@@ -86,7 +86,7 @@ function initContactForm() {
         const error = document.createElement("p");
         error.className = "form-error";
         error.setAttribute("role", "alert");
-        error.innerHTML = `Sorry, your message didn't send. Everything you typed is still here, so please try again, or email me at <a href="mailto:hello@cletereid.com">hello@cletereid.com</a>.`;
+        error.innerHTML = `Sorry, your message didn't send. Please try again, or email me at <a href="mailto:hello@cletereid.com">hello@cletereid.com</a>.`;
         submitButton.before(error);
         submitButton.focus();
         error.scrollIntoView({ block: "nearest" });
