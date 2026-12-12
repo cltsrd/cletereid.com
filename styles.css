@@ -1,4 +1,7 @@
 :root {
+    --font-heading: "reel-tall", sans-serif;
+    --font-body: "rig-sans", sans-serif;
+
     --color-orange: #E6550D;
     --color-cream: #F5EFE6;
     --color-dark: #141414;
@@ -73,12 +76,9 @@ select:focus-visible,
 /* Teal is too dark to see on the dark cards and the image viewer */
 #links-card a:focus-visible,
 .refactor-card a:focus-visible,
+.pricing-card--business a:focus-visible,
 .cms-lightbox .cms-lightbox__close:focus-visible {
     outline-color: var(--color-cream);
-}
-
-.pricing-card--business a:focus-visible {
-    outline-color: var(--color-dark);
 }
 
 html {
@@ -96,22 +96,31 @@ body {
     background-color: var(--color-black);
     display: flex;
     flex-direction: column;
-    font-family: "neue-haas-grotesk-display", sans-serif;
-    font-weight: 500;
-    font-style: normal;
+    font-family: var(--font-body);
+    font-weight: 400;
 }
 
 body.modal-open {
     overflow: hidden;
 }
 
-header,
 h1,
 h2,
-h3 {
-    font-family: "titular", sans-serif;
-    font-weight: 700;
-    font-style: normal;
+h3,
+.site-nav,
+.primary-cta,
+.modal-submit,
+.pricing-range,
+.alert-icon,
+.project-live-link,
+.field label,
+.cms-kicker,
+.landing-brand,
+.service-choice-label {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 main {
@@ -120,18 +129,17 @@ main {
 }
 
 main h1 {
-    font-size: clamp(1.2rem, 3vw, 2.33rem);
+    font-size: clamp(1.44rem, 3.6vw, 2.8rem);
     line-height: 1.2;
     margin-top: 0;
     margin-bottom: 1.25rem;
 }
 
 main h2 {
-    font-size: clamp(1.5rem, 2.2vw, 1.8rem);
+    font-size: clamp(1.8rem, 2.64vw, 2.16rem);
     line-height: 1.3;
     margin-top: 2rem;
     margin-bottom: 0.75rem;
-    letter-spacing: 0.02em;
 }
 
 main p {
@@ -315,6 +323,7 @@ footer a {
 .pricing-card--expanded,
 .benefit-card--starter,
 .compare-block--white,
+.acknowledge-card--white,
 .project-card--white,
 .service-choice--web,
 .thankyou-card,
@@ -327,9 +336,11 @@ footer a {
 }
 
 #links-card,
-.acknowledge-card,
+.acknowledge-card--dark,
 .refactor-card,
-.payment-banner {
+.payment-banner,
+.pricing-card--business,
+.compare-block--dark {
     background-image: var(--bg-black);
     background-size: cover;
     background-repeat: no-repeat;
@@ -338,8 +349,6 @@ footer a {
 
 #name-card,
 .primary-cta,
-.pricing-card--business,
-.compare-block--orange,
 .service-choice--video,
 .modal-submit {
     background-image: var(--bg-orange);
@@ -388,13 +397,9 @@ footer a {
     align-items: center;
     justify-content: center;
     padding: 0.9rem 1.9rem;
-    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    font-size: clamp(1.32rem, 1.92vw, 1.56rem);
     line-height: 1.1;
     color: var(--color-cream);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-family: "titular", sans-serif;
-    font-weight: 700;
     border: none;
     cursor: pointer;
     text-align: center;
@@ -424,7 +429,6 @@ footer a {
     color: var(--color-cream);
     padding: 0.5rem 1rem;
     text-decoration: none;
-    font-weight: 500;
     z-index: 100;
     transition: top var(--transition-slow);
 }
@@ -513,8 +517,7 @@ footer a {
 
 #name-card h2 {
     margin: 0;
-    font-size: clamp(1.1rem, 2.2vw, 1.8rem);
-    letter-spacing: 0.08em;
+    font-size: clamp(1.32rem, 2.64vw, 2.16rem);
 }
 
 #name-link {
@@ -553,8 +556,6 @@ footer a {
 }
 
 #links-card a {
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
     text-decoration: none;
 }
 
@@ -569,13 +570,13 @@ footer a {
 }
 
 .site-nav a {
-    font-size: clamp(1.05rem, 1.45vw, 1.5rem);
+    font-size: clamp(1.26rem, 1.74vw, 1.8rem);
     position: relative;
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    padding: 0.15rem 0.5rem;
-    line-height: 1.2;
+    padding: 0.1rem 0.5rem;
+    line-height: 1.1;
     text-align: left;
     cursor: pointer;
     transition: transform var(--transition-base), text-shadow var(--transition-base);
@@ -662,7 +663,7 @@ footer a {
 .pricing-intro h1,
 .handcoded-intro h1,
 .portfolio-intro h1 {
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-size: clamp(1.92rem, 3.6vw, 2.88rem);
     line-height: 1.2;
     margin-bottom: 1rem;
 }
@@ -675,7 +676,6 @@ footer a {
 
 .pricing-commitment {
     color: var(--color-teal);
-    font-weight: 500;
 }
 
 .pricing-grid {
@@ -703,10 +703,9 @@ footer a {
 }
 
 .refactor-card-heading {
-    font-size: clamp(1.5rem, 2.2vw, 1.8rem);
+    font-size: clamp(1.8rem, 2.64vw, 2.16rem);
     line-height: 1.3;
     margin: 0 0 0.75rem 0;
-    letter-spacing: 0.02em;
 }
 
 .refactor-card p {
@@ -753,9 +752,7 @@ footer a {
 }
 
 .payment-banner h2 {
-    font-size: clamp(1.25rem, 2vw, 1.6rem);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: clamp(1.5rem, 2.4vw, 1.92rem);
     margin: 0 0 0.9rem 0;
 }
 
@@ -788,26 +785,16 @@ footer a {
 }
 
 .pricing-card--business {
-    color: var(--color-dark);
-}
-
-/* Full-strength small print so it stays readable on orange */
-.pricing-card--business p {
-    opacity: 1;
+    color: var(--color-cream);
 }
 
 .pricing-card h2 {
-    font-size: clamp(1.25rem, 2vw, 1.6rem);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: clamp(1.5rem, 2.4vw, 1.92rem);
 }
 
 .pricing-range {
-    font-family: "titular", sans-serif;
-    font-weight: 700;
-    font-size: clamp(1.1rem, 1.7vw, 1.4rem);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: clamp(1.68rem, 2.52vw, 2.1rem);
+    color: var(--color-orange);
 }
 
 .pricing-timeline {
@@ -908,9 +895,7 @@ footer a {
 }
 
 .benefit-card h2 {
-    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: clamp(1.32rem, 2.16vw, 1.8rem);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -933,9 +918,7 @@ footer a {
 }
 
 .handcoded-compare h2 {
-    font-size: clamp(1.3rem, 2.2vw, 1.8rem);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: clamp(1.56rem, 2.64vw, 2.16rem);
     margin-bottom: 1.5rem;
 }
 
@@ -950,9 +933,7 @@ footer a {
 }
 
 .compare-block h3 {
-    font-size: clamp(1.25rem, 2vw, 1.6rem);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: clamp(1.5rem, 2.4vw, 1.92rem);
     margin-bottom: 1rem;
 }
 
@@ -961,8 +942,8 @@ footer a {
     line-height: 1.6;
 }
 
-.compare-block--orange {
-    color: var(--color-dark);
+.compare-block--dark {
+    color: var(--color-cream);
 }
 
 .compare-block--white {
@@ -988,13 +969,18 @@ footer a {
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
+}
+
+.acknowledge-card--dark {
     color: var(--color-cream);
 }
 
+.acknowledge-card--white {
+    color: var(--color-dark);
+}
+
 .acknowledge-card h2 {
-    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: clamp(1.32rem, 2.16vw, 1.8rem);
     margin-top: 0;
     margin-bottom: 1rem;
 }
@@ -1017,9 +1003,7 @@ footer a {
 .handcoded-concerns h2,
 .cms-features h2,
 .cms-questions h2 {
-    font-size: clamp(1.3rem, 2.2vw, 1.8rem);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: clamp(1.56rem, 2.64vw, 2.16rem);
     margin-bottom: 2rem;
     color: var(--color-dark);
 }
@@ -1040,9 +1024,7 @@ footer a {
 
 .concern-card h3,
 .question-card h3 {
-    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: clamp(1.32rem, 2.16vw, 1.8rem);
     color: var(--color-dark);
 }
 
@@ -1088,17 +1070,13 @@ footer a {
 
 .alert-icon::before {
     content: "!";
-    font-family: "titular", sans-serif;
-    font-weight: 700;
     font-size: 1.25rem;
     line-height: 1;
     color: var(--color-dark);
 }
 
 .portfolio-alert-title {
-    font-size: clamp(1rem, 1.4vw, 1.15rem);
-    text-transform: uppercase;
-    letter-spacing: 0.11em;
+    font-size: clamp(1.2rem, 1.68vw, 1.38rem);
     margin: 0;
 }
 
@@ -1142,9 +1120,7 @@ footer a {
 }
 
 .project-card-header h2 {
-    font-size: clamp(1.25rem, 2vw, 1.6rem);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: clamp(1.5rem, 2.4vw, 1.92rem);
 }
 
 .project-meta {
@@ -1175,11 +1151,7 @@ footer a {
     margin: 1.25rem auto 1rem;
     display: inline-block;
     align-self: center;
-    font-family: "titular", sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    font-size: clamp(1rem, 1.2vw, 1.1rem);
+    font-size: clamp(1.2rem, 1.44vw, 1.32rem);
     border-bottom: 1px solid currentColor;
     padding-bottom: 0.15rem;
     text-decoration: none;
@@ -1242,7 +1214,7 @@ footer a {
     color: var(--color-dark);
     opacity: 0.7;
     margin: 0;
-    font-family: "neue-haas-grotesk-display", sans-serif;
+    font-family: var(--font-body);
 }
 
 .project-live-preview .live-iframe {
@@ -1366,7 +1338,6 @@ footer a {
 
 #modal-header h2,
 #privacy-header h2 {
-    letter-spacing: 0.02em;
     text-align: left;
 }
 
@@ -1408,16 +1379,12 @@ footer a {
 }
 
 .field label {
-    font-family: "titular", sans-serif;
-    font-weight: 700;
-    font-size: clamp(1.05rem, 1.35vw, 1.25rem);
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
+    font-size: clamp(1.26rem, 1.62vw, 1.5rem);
 }
 
 .field input,
 .field textarea {
-    font-family: "neue-haas-grotesk-display", sans-serif;
+    font-family: var(--font-body);
     font-size: clamp(1rem, 1.3vw, 1.15rem);
     padding: 0.75rem 0.9rem;
     border: 1px solid rgba(0, 0, 0, 0.35);
@@ -1435,8 +1402,7 @@ footer a {
 .modal-submit {
     margin-top: 0.5rem;
     align-self: flex-start;
-    font-size: clamp(1rem, 1.3vw, 1.15rem);
-    letter-spacing: 0.06em;
+    font-size: clamp(1.2rem, 1.56vw, 1.38rem);
     padding: 0.85rem 2rem;
 }
 
@@ -1478,7 +1444,7 @@ body.privacy-page {
 }
 
 .thankyou-card h1 {
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-size: clamp(1.92rem, 3.6vw, 2.76rem);
     margin-bottom: 1rem;
 }
 
@@ -1502,7 +1468,7 @@ body.privacy-page {
 }
 
 .cms-intro h1 {
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-size: clamp(1.92rem, 3.6vw, 2.88rem);
     line-height: 1.2;
     margin-bottom: 1rem;
 }
@@ -1514,11 +1480,7 @@ body.privacy-page {
 }
 
 .cms-kicker {
-    font-family: "titular", sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    font-size: clamp(0.95rem, 1.1vw, 1rem);
+    font-size: clamp(1.14rem, 1.32vw, 1.2rem);
     opacity: 0.8;
     margin: 0 0 0.75rem;
 }
@@ -1536,7 +1498,6 @@ body.privacy-page {
     font-size: clamp(1rem, 1.15vw, 1.05rem);
     line-height: 1.55;
     color: var(--color-teal);
-    font-weight: 500;
     font-style: italic;
 }
 
@@ -1578,9 +1539,7 @@ body.privacy-page {
 }
 
 .feature-item h3 {
-    font-size: clamp(1rem, 1.4vw, 1.2rem);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: clamp(1.2rem, 1.68vw, 1.44rem);
     margin-bottom: 0.5rem;
     color: var(--color-dark);
     display: flex;
@@ -1718,17 +1677,13 @@ body.landing-page {
 }
 
 .landing-brand {
-    font-family: "titular", sans-serif;
-    font-weight: 700;
-    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: clamp(1.32rem, 3vw, 1.8rem);
     color: var(--color-dark);
     margin: 0 0 0.75rem 0;
 }
 
 .landing-heading {
-    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-size: clamp(1.92rem, 4.8vw, 2.88rem);
     line-height: 1.2;
     margin: 0 0 2.5rem 0;
     color: var(--color-dark);
@@ -1772,10 +1727,7 @@ body.landing-page {
 }
 
 .service-choice-label {
-    font-family: "titular", sans-serif;
-    font-weight: 700;
-    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
-    letter-spacing: 0.04em;
+    font-size: clamp(1.62rem, 3.36vw, 2.22rem);
     line-height: 1.2;
     text-align: left;
 }
@@ -1907,7 +1859,7 @@ body.landing-page {
 
     #links-card .primary-cta {
         padding: 1rem 1.5rem;
-        font-size: 1.25rem;
+        font-size: 1.5rem;
         line-height: 1;
         min-height: 4rem;
     }
@@ -1949,7 +1901,7 @@ body.landing-page {
     .site-nav a {
         width: 100%;
         padding: 0.7rem 0;
-        font-size: 1.15rem;
+        font-size: 1.38rem;
     }
 
     #name-card {
@@ -1958,7 +1910,7 @@ body.landing-page {
     }
 
     #name-card h2 {
-        font-size: clamp(1.15rem, 2.8vw, 1.5rem);
+        font-size: clamp(1.38rem, 3.36vw, 1.8rem);
     }
 
     #polaroid-card {
@@ -1979,7 +1931,7 @@ body.landing-page {
     .portfolio-intro h1,
     .cms-intro h1,
     .thankyou-card h1 {
-        font-size: 2.1rem;
+        font-size: 2.52rem;
         line-height: 1.25;
     }
 
@@ -2028,7 +1980,6 @@ body.landing-page {
     }
 
     .thankyou-card p,
-    .field label,
     .field input,
     .field textarea {
         font-size: 1.125rem;
@@ -2122,7 +2073,7 @@ body.landing-page {
     }
 
     #name-card h2 {
-        font-size: clamp(1.25rem, 6vw, 1.8rem);
+        font-size: clamp(1.5rem, 7.2vw, 2.16rem);
     }
 
     #polaroid-card {
