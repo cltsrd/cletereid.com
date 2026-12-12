@@ -237,7 +237,9 @@ main .primary-cta {
 }
 
 .milton-figure {
-    margin: 0;
+    /* Lines the photo up with the first paragraph: the heading's margins and height (see main h2),
+       plus the small space above the first line of text */
+    margin: calc(2.75rem + 1.3 * clamp(1.8rem, 2.64vw, 2.16rem) + 0.45rem) 0 0;
     width: 22rem;
     flex-shrink: 0;
     display: flex;
@@ -255,7 +257,7 @@ main .primary-cta {
 /* For a photo that's wider than it is tall */
 .milton-figure--wide {
     width: 30rem;
-    align-self: center;
+    align-self: flex-start;
 }
 
 .milton-figure--wide .milton-image {
@@ -2031,7 +2033,6 @@ body.landing-page {
     .milton-figure {
         width: 15rem;
         align-self: flex-start;
-        margin-top: 2rem;
     }
 
     .milton-image {
