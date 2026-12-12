@@ -234,12 +234,18 @@ function initPortfolioIframes() {
     });
 }
 
-// Keeps desktop-width previews scaled to fit their card (see .live-frame in styles.css)
+// Shows live previews at a real screen width, shrunk to fit their card (see .live-frame in styles.css)
 function initPreviewScale() {
-    const desktopWidth = 1366; // must match the .live-iframe width in styles.css
+    const desktopWidth = 1366;
+    const phoneWidth = 390;
+    const smallScreen = window.matchMedia("(max-width: 961px)");
+
     const observer = new ResizeObserver((entries) => {
         entries.forEach(({ target }) => {
-            target.style.setProperty("--preview-scale", target.clientWidth / desktopWidth);
+            const frameWidth = target.clientWidth;
+            const siteWidth = smallScreen.matches ? Math.max(phoneWidth, frameWidth) : desktopWidth;
+            target.style.setProperty("--preview-width", `${siteWidth}px`);
+            target.style.setProperty("--preview-scale", frameWidth / siteWidth);
         });
     });
 

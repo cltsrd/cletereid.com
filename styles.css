@@ -23,7 +23,8 @@
 
     --page-margin: clamp(2rem, 6vw, 5rem);
 
-    /* Matches the TV logo, whose corners are 5% of its width. Small is for buttons and fields. */
+    /* Matches the TV logo, whose corners are 5% of its width. Small is for buttons and fields.
+       Media inside a card stays square, like the TV's screen. */
     --radius: clamp(0.9rem, 1.4vw, 1.5rem);
     --radius-small: 0.5rem;
 
@@ -344,7 +345,8 @@ footer a {
 .compare-block--white,
 .acknowledge-card--white,
 .project-card--white,
-.service-choice--web,
+.service-choice--white,
+.video-sample,
 .thankyou-card,
 #contact-dialog,
 #privacy-dialog {
@@ -356,6 +358,7 @@ footer a {
 
 #links-card,
 .acknowledge-card--dark,
+.feature-item,
 .refactor-card,
 .payment-banner,
 .pricing-card--business,
@@ -368,7 +371,7 @@ footer a {
 
 #name-card,
 .primary-cta,
-.service-choice--video,
+.service-choice--orange,
 .modal-submit {
     background-image: var(--bg-orange);
     background-size: cover;
@@ -392,10 +395,7 @@ footer a {
 
 .square-card,
 .portfolio-alert,
-.feature-item,
-.video-embed,
 .milton-image,
-.cms-image,
 .cms-lightbox__img,
 #contact-dialog,
 #privacy-dialog {
@@ -1186,12 +1186,6 @@ footer a {
     text-shadow: var(--shadow-text-active);
 }
 
-.project-live-preview {
-    position: relative;
-    padding: 0 0 1.75rem 0;
-    overflow: hidden;
-}
-
 .iframe-loading {
     position: absolute;
     inset: 0;
@@ -1234,11 +1228,11 @@ footer a {
 }
 
 .project-live-preview .live-iframe {
-    /* --preview-scale is set by initPreviewScale() in script.js */
+    /* --preview-width and --preview-scale are set by initPreviewScale() in script.js */
     position: absolute;
     top: 0;
     left: 0;
-    width: 1366px;
+    width: var(--preview-width, 1366px);
     height: calc(100% / var(--preview-scale, 0.45));
     transform: scale(var(--preview-scale, 0.45));
     transform-origin: 0 0;
@@ -1250,8 +1244,7 @@ footer a {
     opacity: 1;
 }
 
-/* The preview renders at desktop width, then shrinks to fit its card.
-   At 961px and below it keeps its real width, so the site shows its mobile layout. */
+/* The preview shows the site's desktop layout, or its phone layout at 961px and below */
 .live-frame {
     position: relative;
     flex: 1 1 auto;
@@ -1551,20 +1544,18 @@ body.privacy-page {
 .features-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
+    gap: 2.5rem;
 }
 
 .feature-item {
-    padding: 1.5rem 1.75rem;
-    --stripe: 4px;
-    border-left: var(--stripe) solid transparent;
-    background: linear-gradient(var(--color-orange) 0 0) left / var(--stripe) 100% no-repeat border-box rgba(245, 239, 230, 0.5);
+    padding: 2rem;
+    color: var(--color-cream);
 }
 
 .feature-item h3 {
+    margin-top: 0;
     font-size: clamp(1.2rem, 1.68vw, 1.44rem);
     margin-bottom: 0.5rem;
-    color: var(--color-dark);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -1573,7 +1564,6 @@ body.privacy-page {
 .feature-item p {
     font-size: clamp(0.95rem, 1.1vw, 1rem);
     line-height: 1.6;
-    color: var(--color-dark);
     margin: 0;
 }
 
@@ -1738,13 +1728,13 @@ body.landing-page {
     box-shadow: var(--shadow-button-active);
 }
 
-.service-choice--video,
-.service-choice--video:hover {
+.service-choice--orange,
+.service-choice--orange:hover {
     color: var(--color-cream);
 }
 
-.service-choice--web,
-.service-choice--web:hover {
+.service-choice--white,
+.service-choice--white:hover {
     color: var(--color-dark);
 }
 
@@ -1767,16 +1757,16 @@ body.landing-page {
 
 /* —— Video page —— */
 .video-sample {
-    margin: 0 0 2rem 0;
+    max-width: 60rem;
+    margin: 0 0 2.5rem;
+    padding: 2rem 2rem 1.5rem;
 }
 
 .video-embed {
     position: relative;
     width: 100%;
-    max-width: 56rem;
     aspect-ratio: 16 / 9;
     background-color: var(--color-black);
-    box-shadow: var(--shadow-card);
     overflow: hidden;
 }
 
@@ -1788,10 +1778,10 @@ body.landing-page {
 }
 
 .video-sample figcaption {
-    margin-top: 0.75rem;
-    font-size: clamp(0.9rem, 1.1vw, 1rem);
-    font-style: italic;
-    opacity: 0.8;
+    margin-top: 0.85rem;
+    font-size: clamp(1rem, 1.15vw, 1.05rem);
+    line-height: 1.55;
+    opacity: 0.9;
 }
 
 .pricing-grid.video-pricing {
@@ -1993,16 +1983,6 @@ body.landing-page {
         padding: 1.75rem 1.5rem;
     }
 
-    .project-live-preview {
-        padding: 0 0 0.75rem;
-    }
-
-    .project-live-preview .live-iframe {
-        width: 100%;
-        height: 100%;
-        transform: none;
-    }
-
     .thankyou-card p,
     .field input,
     .field textarea {
@@ -2025,8 +2005,9 @@ body.landing-page {
         aspect-ratio: 3 / 4;
     }
 
-    .video-embed {
+    .video-sample {
         max-width: none;
+        padding: 1.5rem;
     }
 
     .cms-lightbox {
@@ -2186,6 +2167,11 @@ body.landing-page {
 
     .landing-heading {
         margin-bottom: 1.75rem;
+    }
+
+    .video-sample,
+    .project-live-preview {
+        padding: 1rem;
     }
 
     .service-choice {
