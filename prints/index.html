@@ -4,10 +4,10 @@
         <title>Clete Reid | Photo Prints</title>
         <meta charset="utf-8">
         <meta name="author" content="https://cletereid.com">
-        <meta name="description" content="Photo prints by Clete Reid of Clete Reid Media LLC. This page is under construction, so check back soon.">
+        <meta name="description" content="Photo prints by Clete Reid: neon signs, empty streets and quiet places. Archival quality giclée prints in two sizes, framed or unframed, with free US shipping.">
         <meta name="viewport" content="width=device-width,initial-scale=1.0">
         <meta property="og:title" content="Clete Reid | Photo Prints">
-        <meta property="og:description" content="Photo prints by Clete Reid of Clete Reid Media LLC. This page is under construction, so check back soon.">
+        <meta property="og:description" content="Photo prints by Clete Reid: neon signs, empty streets and quiet places. Archival quality giclée prints in two sizes, framed or unframed, with free US shipping.">
         <meta property="og:type" content="website">
         <meta property="og:url" content="https://cletereid.com/prints/">
         <meta property="og:image" content="https://cletereid.com/images/og_image.jpg">
@@ -21,21 +21,401 @@
         <link rel="sitemap" type="application/xml" href="/sitemap.xml">
         <link rel="preload" href="https://use.typekit.net/znc4fta.css" as="style">
         <link rel="stylesheet" href="https://use.typekit.net/znc4fta.css">
-        <link href="../styles.css?v=5.5" rel="stylesheet">
+        <link href="../styles.css?v=5.7" rel="stylesheet">
+        <script src="../script.js?v=3.3" defer></script>
     </head>
-    <body class="landing-page">
+    <body>
         <a href="#prints-main" class="skip-link">Skip to main content</a>
-        <main id="prints-main" class="landing-main">
-            <p class="landing-brand"><img src="../images/wordmark_orange.svg" width="1054" height="215" alt="Clete Reid Media" class="wordmark"></p>
-            <h1 class="landing-heading">Photo Prints</h1>
-            <section class="portfolio-alert" aria-label="Page under construction">
-                <div class="portfolio-alert-header">
-                    <span class="alert-icon" aria-hidden="true"></span>
-                    <h2 class="portfolio-alert-title">Under Construction</h2>
+        <header id="site-header">
+            <div id="header-cards">
+                <section id="name-card" class="square-card">
+                    <a href="index.html" id="name-link">
+                        <h1><img src="../images/wordmark_white.svg" width="1053" height="218" alt="Clete Reid Media" class="wordmark"></h1>
+                        <h2>Photo Prints</h2>
+                    </a>
+                </section>
+                <section id="polaroid-card">
+                    <img src="../images/polaroid.webp" alt="Polaroid of Clete Reid">
+                </section>
+                <section id="links-card" class="square-card">
+                    <div id="links-top">
+                        <a href="#" class="primary-cta contact-trigger">Send Me a Message</a>
+                        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+                            <span class="nav-toggle-bar"></span>
+                            <span class="nav-toggle-bar"></span>
+                            <span class="nav-toggle-bar"></span>
+                        </button>
+                    </div>
+                    <nav id="site-nav" class="site-nav">
+                        <a href="index.html" class="active"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=3#home"/></svg> Home</a>
+                        <hr>
+                        <a href="../"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=3#tv"/></svg> All Services</a>
+                        <a href="../web/"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=3#computer"/></svg> Web Design</a>
+                        <a href="../video/"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=3#clapper"/></svg> Real Estate Video</a>
+                    </nav>
+                </section>
+            </div>
+        </header>
+        <main id="prints-main">
+            <header class="portfolio-intro">
+                <h1>Shop Photo Prints</h1>
+                <p class="subheading">Neon signs, empty streets and quiet places.</p>
+                <p>Prints start at $55 with free US shipping. Choose 8x12 or 12x18 inches, framed or unframed. Pick a photo to see it up close.</p>
+            </header>
+
+            <section aria-label="Photos">
+                <div class="print-grid">
+                    <button type="button" class="print-card square-card print-trigger" data-photo="waffles" data-title="Waffles" data-alt="Waffle House lit up at night">
+                        <img src="../images/prints/web/waffles_thumb.webp" width="640" height="487" alt="Waffle House lit up at night, shown framed">
+                        <span class="print-card-title">Waffles</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="krispy" data-title="Krispy" data-alt="Krispy Kreme neon sign with the Hot light on">
+                        <img src="../images/prints/web/krispy_thumb.webp" width="487" height="640" alt="Krispy Kreme neon sign with the Hot light on, shown framed">
+                        <span class="print-card-title">Krispy</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="majestic" data-title="Majestic" data-alt="The Majestic diner glowing red and green on a dark corner">
+                        <img src="../images/prints/web/majestic_thumb.webp" width="640" height="487" alt="The Majestic diner glowing red and green on a dark corner, shown framed">
+                        <span class="print-card-title">Majestic</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="gas" data-title="Gas" data-alt="Old gas station and motel sign at night">
+                        <img src="../images/prints/web/gas_thumb.webp" width="640" height="487" alt="Old gas station and motel sign at night, shown framed">
+                        <span class="print-card-title">Gas</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="interstate" data-title="Interstate" data-alt="Red and white light trails curving along an interstate">
+                        <img src="../images/prints/web/interstate_thumb.webp" width="640" height="487" alt="Red and white light trails curving along an interstate, shown framed">
+                        <span class="print-card-title">Interstate</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="taqueria" data-title="Taqueria" data-alt="Brightly lit taqueria trailer at dusk">
+                        <img src="../images/prints/web/taqueria_thumb.webp" width="640" height="487" alt="Brightly lit taqueria trailer at dusk, shown framed">
+                        <span class="print-card-title">Taqueria</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="fall" data-title="Fall" data-alt="Orange autumn trees over blue mountains">
+                        <img src="../images/prints/web/fall_thumb.webp" width="640" height="487" alt="Orange autumn trees over blue mountains, shown framed" loading="lazy">
+                        <span class="print-card-title">Fall</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="storefront_6" data-title="Storefront No. 6" data-alt="Black and white TV and VCR repair shop window">
+                        <img src="../images/prints/web/storefront_6_thumb.webp" width="487" height="640" alt="Black and white TV and VCR repair shop window, shown framed" loading="lazy">
+                        <span class="print-card-title">Storefront No. 6</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="house_2" data-title="House No. 2" data-alt="Dark farmhouse with one yellow window lit">
+                        <img src="../images/prints/web/house_2_thumb.webp" width="640" height="487" alt="Dark farmhouse with one yellow window lit, shown framed" loading="lazy">
+                        <span class="print-card-title">House No. 2</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="varsity" data-title="Varsity" data-alt="The Varsity drive-in sign glowing red at night">
+                        <img src="../images/prints/web/varsity_thumb.webp" width="640" height="487" alt="The Varsity drive-in sign glowing red at night, shown framed" loading="lazy">
+                        <span class="print-card-title">Varsity</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="railroad" data-title="Railroad" data-alt="Railroad tracks running into orange fog">
+                        <img src="../images/prints/web/railroad_thumb.webp" width="487" height="640" alt="Railroad tracks running into orange fog, shown framed" loading="lazy">
+                        <span class="print-card-title">Railroad</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="laundromat" data-title="Laundromat" data-alt="Laundromat glowing at night with cars out front">
+                        <img src="../images/prints/web/laundromat_thumb.webp" width="640" height="487" alt="Laundromat glowing at night with cars out front, shown framed" loading="lazy">
+                        <span class="print-card-title">Laundromat</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="truck" data-title="Truck" data-alt="Parked dump truck beside a small white building in blue light">
+                        <img src="../images/prints/web/truck_thumb.webp" width="640" height="487" alt="Parked dump truck beside a small white building in blue light, shown framed" loading="lazy">
+                        <span class="print-card-title">Truck</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="motel" data-title="Motel" data-alt="Pine Crest Motor Lodge signs at night">
+                        <img src="../images/prints/web/motel_thumb.webp" width="487" height="640" alt="Pine Crest Motor Lodge signs at night, shown framed" loading="lazy">
+                        <span class="print-card-title">Motel</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="storefront_4" data-title="Storefront No. 4" data-alt="Old Coke machine beside a green block building at night">
+                        <img src="../images/prints/web/storefront_4_thumb.webp" width="640" height="487" alt="Old Coke machine beside a green block building at night, shown framed" loading="lazy">
+                        <span class="print-card-title">Storefront No. 4</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="garage" data-title="Garage" data-alt="Old garage in the woods with a weathered sign">
+                        <img src="../images/prints/web/garage_thumb.webp" width="640" height="487" alt="Old garage in the woods with a weathered sign, shown framed" loading="lazy">
+                        <span class="print-card-title">Garage</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="storefront_7" data-title="Storefront No. 7" data-alt="Hong Kong restaurant sign reflected red in wet pavement">
+                        <img src="../images/prints/web/storefront_7_thumb.webp" width="487" height="640" alt="Hong Kong restaurant sign reflected red in wet pavement, shown framed" loading="lazy">
+                        <span class="print-card-title">Storefront No. 7</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="lightning" data-title="Lightning" data-alt="Lightning over a city under heavy clouds">
+                        <img src="../images/prints/web/lightning_thumb.webp" width="640" height="487" alt="Lightning over a city under heavy clouds, shown framed" loading="lazy">
+                        <span class="print-card-title">Lightning</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="storefront_10" data-title="Storefront No. 10" data-alt="Restaurant windows full of neon at night">
+                        <img src="../images/prints/web/storefront_10_thumb.webp" width="640" height="487" alt="Restaurant windows full of neon at night, shown framed" loading="lazy">
+                        <span class="print-card-title">Storefront No. 10</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="kodak" data-title="Kodak" data-alt="Faded Kodak sign on top of an old building at night">
+                        <img src="../images/prints/web/kodak_thumb.webp" width="487" height="640" alt="Faded Kodak sign on top of an old building at night, shown framed" loading="lazy">
+                        <span class="print-card-title">Kodak</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="parking" data-title="Parking" data-alt="Foggy parking deck under rows of lights">
+                        <img src="../images/prints/web/parking_thumb.webp" width="640" height="487" alt="Foggy parking deck under rows of lights, shown framed" loading="lazy">
+                        <span class="print-card-title">Parking</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="ghost" data-title="Ghost" data-alt="Blue glowing ghost figure in the dark">
+                        <img src="../images/prints/web/ghost_thumb.webp" width="640" height="487" alt="Blue glowing ghost figure in the dark, shown framed" loading="lazy">
+                        <span class="print-card-title">Ghost</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="storefront_9" data-title="Storefront No. 9" data-alt="Corner food mart at night with a car parked outside">
+                        <img src="../images/prints/web/storefront_9_thumb.webp" width="640" height="487" alt="Corner food mart at night with a car parked outside, shown framed" loading="lazy">
+                        <span class="print-card-title">Storefront No. 9</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="van" data-title="Van" data-alt="White van parked beside a lit tree at night">
+                        <img src="../images/prints/web/van_thumb.webp" width="640" height="487" alt="White van parked beside a lit tree at night, shown framed" loading="lazy">
+                        <span class="print-card-title">Van</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="storefront_2" data-title="Storefront No. 2" data-alt="Low brick building with a bright waiting room at night">
+                        <img src="../images/prints/web/storefront_2_thumb.webp" width="640" height="487" alt="Low brick building with a bright waiting room at night, shown framed" loading="lazy">
+                        <span class="print-card-title">Storefront No. 2</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="house" data-title="House" data-alt="Victorian house with a lit porch among dark trees">
+                        <img src="../images/prints/web/house_thumb.webp" width="640" height="487" alt="Victorian house with a lit porch among dark trees, shown framed" loading="lazy">
+                        <span class="print-card-title">House</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="parking_2" data-title="Parking No. 2" data-alt="Parking deck with yellow arrows and a Do Not Enter sign">
+                        <img src="../images/prints/web/parking_2_thumb.webp" width="640" height="487" alt="Parking deck with yellow arrows and a Do Not Enter sign, shown framed" loading="lazy">
+                        <span class="print-card-title">Parking No. 2</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="street_2" data-title="Street No. 2" data-alt="Empty bus stop bench under green traffic lights">
+                        <img src="../images/prints/web/street_2_thumb.webp" width="640" height="487" alt="Empty bus stop bench under green traffic lights, shown framed" loading="lazy">
+                        <span class="print-card-title">Street No. 2</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="storefront_8" data-title="Storefront No. 8" data-alt="Old brick corner building lit from below">
+                        <img src="../images/prints/web/storefront_8_thumb.webp" width="640" height="487" alt="Old brick corner building lit from below, shown framed" loading="lazy">
+                        <span class="print-card-title">Storefront No. 8</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="alley" data-title="Alley" data-alt="Painted tank beside a metal staircase in a brick alley">
+                        <img src="../images/prints/web/alley_thumb.webp" width="640" height="487" alt="Painted tank beside a metal staircase in a brick alley, shown framed" loading="lazy">
+                        <span class="print-card-title">Alley</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="storefront_11" data-title="Storefront No. 11" data-alt="Furniture store windows lit at night">
+                        <img src="../images/prints/web/storefront_11_thumb.webp" width="640" height="487" alt="Furniture store windows lit at night, shown framed" loading="lazy">
+                        <span class="print-card-title">Storefront No. 11</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="strawberry" data-title="Strawberry" data-alt="Extreme close-up of a strawberry">
+                        <img src="../images/prints/web/strawberry_thumb.webp" width="640" height="487" alt="Extreme close-up of a strawberry, shown framed" loading="lazy">
+                        <span class="print-card-title">Strawberry</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="storefront_5" data-title="Storefront No. 5" data-alt="Value Village storefront across an empty parking lot">
+                        <img src="../images/prints/web/storefront_5_thumb.webp" width="640" height="487" alt="Value Village storefront across an empty parking lot, shown framed" loading="lazy">
+                        <span class="print-card-title">Storefront No. 5</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="storm" data-title="Storm" data-alt="Storm clouds over scattered city lights">
+                        <img src="../images/prints/web/storm_thumb.webp" width="640" height="487" alt="Storm clouds over scattered city lights, shown framed" loading="lazy">
+                        <span class="print-card-title">Storm</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="storefront_12" data-title="Storefront No. 12" data-alt="Thrift store windows under faded signs">
+                        <img src="../images/prints/web/storefront_12_thumb.webp" width="640" height="487" alt="Thrift store windows under faded signs, shown framed" loading="lazy">
+                        <span class="print-card-title">Storefront No. 12</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="street_3" data-title="Street No. 3" data-alt="Quiet intersection under amber trees at night">
+                        <img src="../images/prints/web/street_3_thumb.webp" width="640" height="487" alt="Quiet intersection under amber trees at night, shown framed" loading="lazy">
+                        <span class="print-card-title">Street No. 3</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="storefront" data-title="Storefront" data-alt="Lit shop window with a red Open sign">
+                        <img src="../images/prints/web/storefront_thumb.webp" width="640" height="487" alt="Lit shop window with a red Open sign, shown framed" loading="lazy">
+                        <span class="print-card-title">Storefront</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="street" data-title="Street" data-alt="Single streetlight over an empty road">
+                        <img src="../images/prints/web/street_thumb.webp" width="640" height="487" alt="Single streetlight over an empty road, shown framed" loading="lazy">
+                        <span class="print-card-title">Street</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="storefront_3" data-title="Storefront No. 3" data-alt="Dark brick corner store with a metal awning">
+                        <img src="../images/prints/web/storefront_3_thumb.webp" width="640" height="487" alt="Dark brick corner store with a metal awning, shown framed" loading="lazy">
+                        <span class="print-card-title">Storefront No. 3</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="church" data-title="Church" data-alt="White church wall and arched windows under a warm street lamp">
+                        <img src="../images/prints/web/church_thumb.webp" width="640" height="487" alt="White church wall and arched windows under a warm street lamp, shown framed" loading="lazy">
+                        <span class="print-card-title">Church</span>
+                    </button>
+                    <button type="button" class="print-card square-card print-trigger" data-photo="cemetery" data-title="Cemetery" data-alt="Rows of headstones under two trees in amber fog">
+                        <img src="../images/prints/web/cemetery_thumb.webp" width="640" height="487" alt="Rows of headstones under two trees in amber fog, shown framed" loading="lazy">
+                        <span class="print-card-title">Cemetery</span>
+                    </button>
                 </div>
-                <p>I'm getting this page ready to sell prints of my photos. Check back soon.</p>
             </section>
-            <a href="../" class="primary-cta">Back to Services</a>
+
+            <section class="print-details">
+                <h2>Sizes &amp; Prices</h2>
+                <div class="pricing-grid">
+                    <article class="pricing-card pricing-card--business square-card">
+                        <h3>Framed</h3>
+                        <dl class="print-prices">
+                            <div><dt>8x12 in <span>Framed size: 15.5x19.5 in</span></dt><dd>$155</dd></div>
+                            <div><dt>12x18 in <span>Framed size: 19.5x25.5 in</span></dt><dd>$225</dd></div>
+                        </dl>
+                        <ul>
+                            <li>Rounded black frame</li>
+                            <li>White mat</li>
+                            <li>Non-glare acrylic</li>
+                            <li>Ready to hang</li>
+                        </ul>
+                    </article>
+                    <article class="pricing-card pricing-card--business square-card">
+                        <h3>Unframed</h3>
+                        <dl class="print-prices">
+                            <div><dt>8x12 in</dt><dd>$55</dd></div>
+                            <div><dt>12x18 in</dt><dd>$99</dd></div>
+                        </dl>
+                        <ul>
+                            <li>Print only, no mat or frame</li>
+                            <li>Ready for a frame of your own</li>
+                        </ul>
+                    </article>
+                    <article class="pricing-card pricing-card--business square-card">
+                        <h3>Every Print</h3>
+                        <ul>
+                            <li>Archival quality giclée print</li>
+                            <li>Deep matte paper with no shine</li>
+                            <li>Made to order by a US photo lab</li>
+                            <li>Free shipping in the US</li>
+                            <li>Sales tax is added at checkout for Georgia orders</li>
+                        </ul>
+                    </article>
+                </div>
+                <p class="print-note">Photos are shown as framed 12x18 prints. On an 8x12, the frame and mat look wider around the photo.</p>
+            </section>
+
+            <section class="print-policy square-card" id="refunds">
+                <h2>Shipping &amp; Refunds</h2>
+                <div class="print-answers">
+                    <div>
+                        <h3>When Will It Arrive?</h3>
+                        <p>Each print is made after you order it. Most arrive within two weeks, and I'll email you the tracking number when yours ships. I ship within the US.</p>
+                    </div>
+                    <div>
+                        <h3>What If It's Damaged or Lost?</h3>
+                        <p>Email me a photo of the problem within 14 days of delivery, and I'll send a free replacement or refund you in full. Your choice. If your order never shows up, I'll replace or refund that too.</p>
+                    </div>
+                    <div>
+                        <h3>Can I Cancel My Order?</h3>
+                        <p>Yes, for a full refund, as long as I haven't sent it to the lab yet. Email me within 12 hours of ordering and I'll make sure it doesn't go.</p>
+                    </div>
+                    <div>
+                        <h3>Can I Return It?</h3>
+                        <p>Because every print is made just for you, I can't take returns if you change your mind. Colors can also look a little different on paper than on a screen. If you have questions before you buy, send me a message.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="print-about">
+                <h2>About Me</h2>
+                <p>I'm a designer and photographer in the Atlanta, GA area, and I took every photo on this page. I like the places most people drive right past: diners, gas stations, storefronts and empty roads.</p>
+                <p>I graduated summa cum laude from Arizona State University with a Bachelor of Science in Graphic Information Technology, a program that covered design and media production. I also <a href="../web/">build custom websites</a>, film <a href="../video/">real estate video</a> and take on <a href="../graphic-design/">graphic design</a>.</p>
+            </section>
+
+            <section class="print-question">
+                <h2>Have a Question?</h2>
+                <p>Ask me about sizes, framing or anything else before you order.</p>
+                <div class="home-cta">
+                    <a href="#" class="primary-cta contact-trigger">Ask About a Print</a>
+                </div>
+            </section>
         </main>
+        <footer>
+            <div class="footer-copyright">
+                <small>©2026 Clete Reid Media LLC</small>
+                <img src="../images/logo_small_orange.svg" alt="Clete Reid Media" class="footer-logo">
+            </div>
+            <a href="#" class="privacy-trigger">Privacy Policy</a>
+            <div class="footer-social">
+                <a href="https://github.com/cltsrd" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link">
+                    <img src="../images/github_icon.svg?v=2" alt="" class="social-icon">
+                </a>
+                <a href="https://t.me/crwdllc" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="social-link">
+                    <img src="../images/telegram_icon.svg?v=2" alt="" class="social-icon">
+                </a>
+            </div>
+        </footer>
+        <!-- Print Modal: filled in by initPrints() in script.js -->
+        <div id="print-modal" aria-hidden="true">
+            <div id="print-dialog" role="dialog" aria-modal="true" aria-labelledby="print-title">
+                <button id="print-close" type="button" aria-label="Close print options"></button>
+                <figure class="print-view">
+                    <img id="print-image" alt="">
+                    <figcaption id="print-caption"></figcaption>
+                </figure>
+                <form class="print-form">
+                    <h2 id="print-title"></h2>
+                    <fieldset class="print-options">
+                        <legend>Finish</legend>
+                        <label><input type="radio" name="finish" value="framed" checked> <span>Framed</span></label>
+                        <label><input type="radio" name="finish" value="unframed"> <span>Unframed</span></label>
+                    </fieldset>
+                    <fieldset class="print-options">
+                        <legend>Print Size</legend>
+                        <label><input type="radio" name="size" value="8x12"> <span>8x12 in</span></label>
+                        <label><input type="radio" name="size" value="12x18" checked> <span>12x18 in</span></label>
+                    </fieldset>
+                    <label class="print-quantity">Quantity <select name="quantity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+                    <p class="print-total" aria-live="polite"><span id="print-price" class="pricing-range"></span> <span id="print-spec"></span></p>
+                    <button class="modal-submit" type="submit">Add to Cart</button>
+                    <p class="print-small">Free US shipping. <a href="#refunds" id="print-refunds">Shipping &amp; refunds</a></p>
+                </form>
+            </div>
+        </div>
+        <!-- Cart Modal: filled in by initPrints() in script.js -->
+        <button id="cart-button" class="cart-trigger" type="button" aria-label="Open cart" hidden>
+            <svg aria-hidden="true"><use href="../images/icons.svg?v=3#cart"/></svg>
+            <span id="cart-count" aria-hidden="true">0</span>
+        </button>
+        <div id="cart-modal" aria-hidden="true">
+            <div id="cart-dialog" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+                <button id="cart-close" type="button" aria-label="Close cart"></button>
+                <header id="cart-header">
+                    <h2 id="cart-title">Your Cart</h2>
+                </header>
+                <ul id="cart-items"></ul>
+                <p class="print-total cart-total" aria-live="polite">Total <span id="cart-total" class="pricing-range"></span></p>
+                <div class="cart-actions">
+                    <button id="cart-checkout" class="modal-submit" type="button">Check Out</button>
+                    <button id="cart-continue" class="cart-link" type="button">Keep looking</button>
+                </div>
+                <p id="cart-note" class="print-small">Free US shipping. Sales tax is added for Georgia orders. Secure checkout by Stripe.</p>
+            </div>
+        </div>
+        <!-- Contact Modal -->
+        <div id="contact-modal" aria-hidden="true">
+            <div id="contact-dialog" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+                <button id="modal-close" type="button" aria-label="Close contact form" data-close-modal>&times;</button>
+                <header id="modal-header">
+                    <h2 id="contact-title">Contact me, and I'll get back to you shortly.</h2>
+                </header>
+                <form class="modal-form" action="../contact.php" method="post">
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input id="name" name="name" type="text" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                    </div>
+                    <button id="modal-submit" class="modal-submit" type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+        <!-- Privacy Modal -->
+        <div id="privacy-modal" aria-hidden="true">
+            <div id="privacy-dialog" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+                <button id="privacy-close" type="button" aria-label="Close privacy policy" data-close-privacy>&times;</button>
+                <header id="privacy-header">
+                    <h2 id="privacy-title">Privacy Policy</h2>
+                </header>
+                <div class="privacy-content">
+                    <p>This site doesn't use analytics, tracking scripts or advertising cookies. I don't track you around the web or sell your data.</p>
+                    <p>If you use the contact form, I'll see your name, email and message. That information is emailed to me and used only so I can read it and respond.</p>
+                    <p>If you buy a print, Stripe handles the payment, and I never see your full card number. I get your name, email and shipping address so I can fill your order, and I share your name and address with the photo lab that prints and ships it.</p>
+                    <p>If you ever want me to delete past messages from you, email me at <a class="delete-message" href="mailto:hello@cletereid.com">hello@cletereid.com</a>.</p>
+                </div>
+            </div>
+        </div>
+        <button id="back-to-top" type="button" aria-label="Back to top">
+            <svg aria-hidden="true"><use href="../images/icons.svg?v=3#arrow-up"/></svg>
+        </button>
     </body>
 </html>

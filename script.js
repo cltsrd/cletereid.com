@@ -7,10 +7,15 @@ function initModal(name, closeButtonId) {
     const dialog = document.getElementById(`${name}-dialog`);
     const closeButton = document.getElementById(closeButtonId);
     let lastFocused = null;
-    let focusable = [];
 
     closeButton.classList.add("close-button");
     closeButton.innerHTML = closeBars;
+
+    function getFocusable() {
+        return Array.from(dialog.querySelectorAll("button, [href], input, select, textarea")).filter(
+            (el) => !el.disabled && !el.closest(".hp-field")
+        );
+    }
 
     function onKeydown(event) {
         if (event.key === "Escape") {
@@ -20,6 +25,7 @@ function initModal(name, closeButtonId) {
         if (event.key !== "Tab") return;
 
         // Keep keyboard focus inside the dialog
+        const focusable = getFocusable();
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
         if (event.shiftKey && document.activeElement === first) {
@@ -38,10 +44,7 @@ function initModal(name, closeButtonId) {
         backdrop.setAttribute("aria-hidden", "false");
         document.body.classList.add("modal-open");
 
-        focusable = Array.from(dialog.querySelectorAll("button, [href], input, textarea")).filter(
-            (el) => !el.disabled && !el.closest(".hp-field")
-        );
-        focusable[0].focus();
+        getFocusable()[0].focus();
         document.addEventListener("keydown", onKeydown);
     }
 
@@ -252,7 +255,186 @@ function initPreviewScale() {
     document.querySelectorAll(".live-frame").forEach((frame) => observer.observe(frame));
 }
 
+// The print popup and cart on the photo prints page.
+// Prices are also in prints/index.html and checkout.php, so change all three.
+function initPrints() {
+    const form = document.querySelector(".print-form");
+    if (!form) return;
+
+    const prices = {
+        framed: { "8x12": 155, "12x18": 225 },
+        unframed: { "8x12": 55, "12x18": 99 },
+    };
+    const framedSizes = { "8x12": "15.5x19.5 in", "12x18": "19.5x25.5 in" };
+    const maxQuantity = 10;
+    const byId = (id) => document.getElementById(id);
+    const cards = Array.from(document.querySelectorAll(".print-trigger"));
+    const image = byId("print-image");
+    let photo = null;
+
+    /* Choosing a print */
+
+    const getChoice = () => Object.fromEntries(new FormData(form));
+
+    function updatePrint() {
+        const { finish, size, quantity } = getChoice();
+        const isFramed = finish === "framed";
+
+        image.src = `../images/prints/web/${photo.photo}${isFramed ? "_framed" : ""}.webp`;
+        image.alt = photo.alt;
+        image.classList.toggle("is-framed", isFramed);
+        byId("print-caption").textContent = isFramed
+            ? "Shown as a framed 12x18. On an 8x12, the frame and mat look wider around the photo."
+            : "The print only. No mat or frame.";
+        byId("print-price").textContent = `$${prices[finish][size] * quantity}`;
+        byId("print-spec").textContent = isFramed ? `Framed size: ${framedSizes[size]}` : "Unframed";
+    }
+
+    cards.forEach((card) =>
+        card.addEventListener("click", () => {
+            photo = card.dataset;
+            form.reset();
+            byId("print-title").textContent = photo.title;
+            updatePrint();
+        })
+    );
+    form.addEventListener("change", updatePrint);
+    byId("print-refunds").addEventListener("click", () => byId("print-close").click());
+
+    /* The cart, remembered in this browser until the order is placed (see prints/thanks.html) */
+
+    function loadCart() {
+        try {
+            return JSON.parse(localStorage.getItem("cart")).filter(
+                (item) =>
+                    prices[item.finish]?.[item.size] &&
+                    item.quantity >= 1 &&
+                    item.quantity <= maxQuantity &&
+                    cards.some((card) => card.dataset.photo === item.photo)
+            );
+        } catch {
+            return [];
+        }
+    }
+
+    let cart = loadCart();
+    const checkoutButton = byId("cart-checkout");
+    const checkoutLabel = checkoutButton.textContent;
+
+    function changeCart() {
+        try {
+            localStorage.setItem("cart", JSON.stringify(cart));
+        } catch {
+            // Storage is blocked in this browser. The cart still works until the page is closed.
+        }
+        showCart();
+    }
+
+    function showCart() {
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const total = cart.reduce((sum, item) => sum + prices[item.finish][item.size] * item.quantity, 0);
+
+        byId("cart-count").textContent = count;
+        byId("cart-count").hidden = count === 0;
+        byId("cart-button").hidden = false;
+        byId("cart-button").setAttribute("aria-label", `Open cart, ${count} ${count === 1 ? "print" : "prints"}`);
+        byId("cart-title").textContent = count ? "Your Cart" : "Your Cart Is Empty";
+        byId("cart-total").textContent = `$${total.toLocaleString("en-US")}`;
+        byId("cart-total").parentElement.hidden = count === 0;
+        byId("cart-note").hidden = count === 0;
+        checkoutButton.hidden = count === 0;
+        byId("cart-dialog").querySelector(".form-error")?.remove();
+
+        byId("cart-items").replaceChildren(
+            ...cart.map((item) => {
+                const { title } = cards.find((card) => card.dataset.photo === item.photo).dataset;
+                const isFramed = item.finish === "framed";
+                const options = Array.from({ length: maxQuantity }, (_, i) => `<option>${i + 1}</option>`).join("");
+                const row = document.createElement("li");
+                row.innerHTML = `
+                    <img src="../images/prints/web/${item.photo}${isFramed ? "_thumb" : ""}.webp" alt="">
+                    <div>
+                        <h3>${title}</h3>
+                        <p>${item.size} in, ${item.finish}</p>
+                        <select aria-label="Quantity of ${title}">${options}</select>
+                        <button type="button" class="cart-link" aria-label="Remove ${title}">Remove</button>
+                    </div>
+                    <span class="cart-price">$${(prices[item.finish][item.size] * item.quantity).toLocaleString("en-US")}</span>`;
+
+                const select = row.querySelector("select");
+                select.value = item.quantity;
+                select.addEventListener("change", () => {
+                    item.quantity = Number(select.value);
+                    changeCart();
+                    byId("cart-items").children[cart.indexOf(item)].querySelector("select").focus();
+                });
+                row.querySelector("button").addEventListener("click", () => {
+                    cart = cart.filter((other) => other !== item);
+                    changeCart();
+                    byId("cart-close").focus();
+                });
+                return row;
+            })
+        );
+    }
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const { finish, size, quantity } = getChoice();
+        const same = cart.find((item) => item.photo === photo.photo && item.finish === finish && item.size === size);
+
+        if (same) same.quantity = Math.min(maxQuantity, same.quantity + Number(quantity));
+        else cart.push({ photo: photo.photo, finish, size, quantity: Number(quantity) });
+
+        changeCart();
+        byId("print-close").click();
+        byId("cart-button").click();
+    });
+
+    byId("cart-continue").addEventListener("click", () => byId("cart-close").click());
+
+    /* Paying */
+
+    function setLoading(isLoading) {
+        checkoutButton.disabled = isLoading;
+        checkoutButton.classList.toggle("loading", isLoading);
+        checkoutButton.textContent = isLoading ? "Opening Checkout..." : checkoutLabel;
+    }
+
+    // checkout.php answers with the address of a Stripe payment page for this cart
+    checkoutButton.addEventListener("click", async () => {
+        byId("cart-dialog").querySelector(".form-error")?.remove();
+        setLoading(true);
+
+        try {
+            const response = await fetch("../checkout.php", {
+                method: "POST",
+                body: new URLSearchParams({ cart: JSON.stringify(cart) }),
+            });
+            if (!response.ok) throw new Error("Checkout not available");
+            window.location.href = (await response.json()).url;
+        } catch {
+            setLoading(false);
+            const error = document.createElement("p");
+            error.className = "form-error";
+            error.setAttribute("role", "alert");
+            error.innerHTML = `Sorry, checkout didn't open, and you haven't been charged. Please try again, or email me at <a href="mailto:hello@cletereid.com">hello@cletereid.com</a>.`;
+            checkoutButton.parentElement.before(error);
+        }
+    });
+
+    // Catches up if someone comes back with the Back button
+    window.addEventListener("pageshow", () => {
+        setLoading(false);
+        cart = loadCart();
+        showCart();
+    });
+}
+
 // Loaded with "defer", so the page is already parsed when this runs
+initPrints();
+initModal("print", "print-close");
+initModal("cart", "cart-close");
 initModal("contact", "modal-close");
 initModal("privacy", "privacy-close");
 initContactForm();
