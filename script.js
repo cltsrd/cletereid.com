@@ -358,25 +358,28 @@ function initPrints() {
     form.addEventListener("change", updatePrint);
     byId("print-refunds").addEventListener("click", () => byId("print-close").click());
 
-    /* Sharing a photo. Each one has its own link, like prints/#waffles */
+    /* Sharing a photo. Each one has its own link, like prints/photo.php?krispy */
 
     function openLinkedPhoto() {
-        const card = cards.find((card) => `#${card.dataset.photo}` === window.location.hash);
+        const { hash, search } = window.location;
+        const name = (hash || search).slice(1).split(/[&=]/)[0]; // Apps add their own bits after the name
+        const card = cards.find((card) => card.dataset.photo === name);
         if (!card) return;
         card.click();
         // Takes the photo out of the address, so refreshing or coming back doesn't open it again
-        history.replaceState(null, "", window.location.pathname);
+        history.replaceState(null, "", "./");
     }
 
     const shareLabel = byId("print-share").querySelector("span");
     let shareTimer;
 
     byId("print-share").addEventListener("click", async () => {
-        const link = new URL(`#${photo.photo}`, window.location.href).href;
+        const link = new URL(`photo.php?${photo.photo}`, window.location.href).href;
+        const text = `${photo.title}, a photo print by Clete Reid`;
         try {
             // Phones and most computers have their own share menu. Others get the link copied.
             if (navigator.share) {
-                await navigator.share({ title: `${photo.title} by Clete Reid`, url: link });
+                await navigator.share({ title: text, text, url: link });
                 return;
             }
             await navigator.clipboard.writeText(link);
