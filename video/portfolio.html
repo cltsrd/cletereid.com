@@ -20,8 +20,8 @@
         <link rel="manifest" href="/site.webmanifest">
         <link rel="preload" href="https://use.typekit.net/znc4fta.css" as="style">
         <link rel="stylesheet" href="https://use.typekit.net/znc4fta.css">
-        <link href="../styles.css?v=6.6" rel="stylesheet" media="screen">
-        <script src="../script.js?v=3.8" defer></script>
+        <link href="../styles.css?v=6.7" rel="stylesheet" media="screen">
+        <script src="../script.js?v=3.9" defer></script>
     </head>
     <body>
         <a href="#video-portfolio-main" class="skip-link">Skip to main content</a>
@@ -115,7 +115,11 @@
                     </div>
                     <div class="field">
                         <label for="photos">Photos (optional, up to 3)</label>
-                        <input id="photos" name="photos[]" type="file" accept="image/*" multiple>
+                        <div class="photo-picker">
+                            <input id="photos" name="photos[]" type="file" accept="image/*" multiple>
+                            <span class="photo-picker-button" aria-hidden="true">Choose Photos</span>
+                            <span class="photo-picker-status" aria-hidden="true">None yet</span>
+                        </div>
                     </div>
                     <div class="hp-field" aria-hidden="true">
                         <label for="website">Website</label>

@@ -113,6 +113,17 @@ function initContactForm() {
     }
 
     const photoInput = document.getElementById("photos");
+    const photoStatus = form.querySelector(".photo-picker-status");
+
+    function showPhotoStatus() {
+        const photos = photoInput.files;
+        if (photos.length === 0) photoStatus.textContent = "None yet";
+        else if (photos.length === 1) photoStatus.textContent = photos[0].name;
+        else photoStatus.textContent = `${photos.length} photos`;
+    }
+
+    photoInput.addEventListener("change", showPhotoStatus);
+    showPhotoStatus(); // Some browsers keep the chosen photos after a refresh
 
     function showError(message = `Sorry, your message didn't send. Please try again, or email me at ${emailLink}.`) {
         const error = document.createElement("p");
