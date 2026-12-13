@@ -21,8 +21,8 @@
         <link rel="sitemap" type="application/xml" href="/sitemap.xml">
         <link rel="preload" href="https://use.typekit.net/znc4fta.css" as="style">
         <link rel="stylesheet" href="https://use.typekit.net/znc4fta.css">
-        <link href="../styles.css?v=6.7" rel="stylesheet">
-        <script src="../script.js?v=3.9" defer></script>
+        <link href="../styles.css?v=6.8" rel="stylesheet">
+        <script src="../script.js?v=4.0" defer></script>
     </head>
     <body>
         <a href="#prints-main" class="skip-link">Skip to main content</a>
@@ -52,11 +52,11 @@
                         </button>
                     </div>
                     <nav id="site-nav" class="site-nav">
-                        <a href="index.html" class="active"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=5#home"/></svg> Home</a>
+                        <a href="index.html" class="active"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=6#home"/></svg> Home</a>
                         <hr>
-                        <a href="../"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=5#tv"/></svg> All Services</a>
-                        <a href="../web/"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=5#computer"/></svg> Web Design</a>
-                        <a href="../video/"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=5#clapper"/></svg> Real Estate Video</a>
+                        <a href="../"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=6#tv"/></svg> All Services</a>
+                        <a href="../web/"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=6#computer"/></svg> Web Design</a>
+                        <a href="../video/"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=6#clapper"/></svg> Real Estate Video</a>
                     </nav>
                 </section>
             </div>
@@ -351,14 +351,20 @@
                     </fieldset>
                     <label class="print-quantity">Quantity <select name="quantity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
                     <p class="print-total" aria-live="polite"><span id="print-price" class="pricing-range"></span> <span id="print-spec"></span></p>
-                    <button class="modal-submit" type="submit">Add to Cart</button>
+                    <div class="print-actions">
+                        <button class="modal-submit" type="submit">Add to Cart</button>
+                        <button id="print-share" class="modal-submit" type="button">
+                            <svg aria-hidden="true"><use href="../images/icons.svg?v=6#share"/></svg>
+                            <span aria-live="polite">Share</span>
+                        </button>
+                    </div>
                     <p class="print-small">Free US shipping. <a href="#refunds" id="print-refunds">Shipping &amp; refunds</a></p>
                 </form>
             </div>
         </div>
         <!-- Cart Modal: filled in by initPrints() in script.js -->
         <button id="cart-button" class="cart-trigger" type="button" aria-label="Open cart" hidden>
-            <svg aria-hidden="true"><use href="../images/icons.svg?v=5#cart"/></svg>
+            <svg aria-hidden="true"><use href="../images/icons.svg?v=6#cart"/></svg>
             <span id="cart-count" aria-hidden="true">0</span>
         </button>
         <div id="cart-modal" aria-hidden="true">
@@ -428,7 +434,7 @@
             </div>
         </div>
         <button id="back-to-top" type="button" aria-label="Back to top">
-            <svg aria-hidden="true"><use href="../images/icons.svg?v=5#arrow-up"/></svg>
+            <svg aria-hidden="true"><use href="../images/icons.svg?v=6#arrow-up"/></svg>
         </button>
     </body>
 </html>

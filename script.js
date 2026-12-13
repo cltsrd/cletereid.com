@@ -358,6 +358,40 @@ function initPrints() {
     form.addEventListener("change", updatePrint);
     byId("print-refunds").addEventListener("click", () => byId("print-close").click());
 
+    /* Sharing a photo. Each one has its own link, like prints/#waffles */
+
+    function openLinkedPhoto() {
+        const card = cards.find((card) => `#${card.dataset.photo}` === window.location.hash);
+        if (!card) return;
+        card.click();
+        // Takes the photo out of the address, so refreshing or coming back doesn't open it again
+        history.replaceState(null, "", window.location.pathname);
+    }
+
+    const shareLabel = byId("print-share").querySelector("span");
+    let shareTimer;
+
+    byId("print-share").addEventListener("click", async () => {
+        const link = new URL(`#${photo.photo}`, window.location.href).href;
+        try {
+            // Phones and most computers have their own share menu. Others get the link copied.
+            if (navigator.share) {
+                await navigator.share({ title: `${photo.title} by Clete Reid`, url: link });
+                return;
+            }
+            await navigator.clipboard.writeText(link);
+            shareLabel.textContent = "Copied";
+            clearTimeout(shareTimer);
+            shareTimer = setTimeout(() => (shareLabel.textContent = "Share"), 2500);
+        } catch (error) {
+            // Closing the share menu without picking anything lands here too, and that's fine
+            if (error.name !== "AbortError") window.prompt("Copy this link to share the photo:", link);
+        }
+    });
+
+    window.addEventListener("hashchange", openLinkedPhoto);
+    queueMicrotask(openLinkedPhoto); // Waits until the rest of this file has run, so the popup is ready
+
     /* The cart, remembered in this browser until the order is placed (see prints/thanks.html) */
 
     function loadCart() {
