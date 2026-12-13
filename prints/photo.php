@@ -16,7 +16,7 @@ if ($photo !== "" && preg_match($button, $page, $match)) {
         "og:title" => "$match[1] | Photo Print by Clete Reid",
         "og:description" => "$match[2]. Two sizes, framed or unframed, with free US shipping.",
         "og:url" => "$site/prints/photo.php?$photo",
-        "og:image" => "$site/images/prints/share/$photo.jpg",
+        "og:image" => "$site/images/prints/previews/$photo.jpg",
     ];
     foreach ($preview as $name => $value) {
         $page = preg_replace_callback(
