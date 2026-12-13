@@ -21,8 +21,8 @@
         <link rel="sitemap" type="application/xml" href="/sitemap.xml">
         <link rel="preload" href="https://use.typekit.net/znc4fta.css" as="style">
         <link rel="stylesheet" href="https://use.typekit.net/znc4fta.css">
-        <link href="../styles.css?v=5.8" rel="stylesheet">
-        <script src="../script.js?v=3.3" defer></script>
+        <link href="../styles.css?v=5.9" rel="stylesheet">
+        <script src="../script.js?v=3.4" defer></script>
     </head>
     <body>
         <a href="#prints-main" class="skip-link">Skip to main content</a>
@@ -282,11 +282,11 @@
                     </div>
                     <div>
                         <h3>What If It's Damaged or Lost?</h3>
-                        <p>Email me a photo of the problem within 14 days of delivery, and I'll send a free replacement or refund you in full. Your choice. If your order never shows up, I'll replace or refund that too.</p>
+                        <p><a href="#" class="contact-trigger">Send me a photo</a> of the problem within 14 days of delivery, and I'll send a free replacement or refund you in full. Your choice. If your order never shows up, I'll replace or refund that too.</p>
                     </div>
                     <div>
                         <h3>Can I Cancel My Order?</h3>
-                        <p>Yes, for a full refund, as long as I haven't sent it to the lab yet. Email me within 12 hours of ordering and I'll make sure it doesn't go.</p>
+                        <p>Yes, for a full refund, as long as I haven't sent it to the lab yet. <a href="#" class="contact-trigger">Message me</a> within 12 hours of ordering and I'll make sure it doesn't go.</p>
                     </div>
                     <div>
                         <h3>Can I Return It?</h3>
@@ -378,7 +378,7 @@
                 <header id="modal-header">
                     <h2 id="contact-title">Contact me, and I'll get back to you shortly.</h2>
                 </header>
-                <form class="modal-form" action="../contact.php" method="post">
+                <form class="modal-form" action="../contact.php" method="post" enctype="multipart/form-data">
                     <div class="field">
                         <label for="name">Name</label>
                         <input id="name" name="name" type="text" required>
@@ -390,6 +390,10 @@
                     <div class="field">
                         <label for="message">Message</label>
                         <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="photos">Photos (optional, up to 3)</label>
+                        <input id="photos" name="photos[]" type="file" accept="image/*" multiple>
                     </div>
                     <div class="hp-field" aria-hidden="true">
                         <label for="website">Website</label>
@@ -408,9 +412,9 @@
                 </header>
                 <div class="privacy-content">
                     <p>This site doesn't use analytics, tracking scripts or advertising cookies. I don't track you around the web or sell your data.</p>
-                    <p>If you use the contact form, I'll see your name, email and message. That information is emailed to me and used only so I can read it and respond.</p>
-                    <p>If you buy a print, Stripe handles the payment, and I never see your full card number. I get your name, email and shipping address so I can fill your order, and I share your name and address with the photo lab that prints and ships it.</p>
-                    <p>If you ever want me to delete past messages from you, email me at <a class="delete-message" href="mailto:hello@cletereid.com">hello@cletereid.com</a>.</p>
+                    <p>If you use the contact form, I'll see your name, email, message and any photos you add. That information is emailed to me and used only so I can read it and respond.</p>
+                    <p>If you buy a print, Stripe handles the payment. Your card number goes to Stripe, never to me. I get your name, email and shipping address so I can fill your order, and I share your name and address with the photo lab that prints and ships it.</p>
+                    <p>If you ever want me to delete past messages or photos from you, <a class="delete-message contact-trigger" href="#">send me a message</a>.</p>
                 </div>
             </div>
         </div>

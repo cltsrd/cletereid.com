@@ -1447,7 +1447,7 @@ footer a {
 #modal-header h2,
 #privacy-header h2,
 .field label {
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
 }
 
 .field label {
@@ -1463,6 +1463,21 @@ footer a {
     background-color: rgba(245, 239, 230, 0.9);
     outline: none;
     resize: vertical;
+}
+
+.field input[type="file"] {
+    cursor: pointer;
+}
+
+.field input::file-selector-button {
+    margin-right: 0.8rem;
+    padding: 0.35rem 0.8rem;
+    border: 0;
+    border-radius: var(--radius-small);
+    background-color: var(--color-dark);
+    color: var(--color-cream);
+    font: inherit;
+    cursor: pointer;
 }
 
 .field input:focus,

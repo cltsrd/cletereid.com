@@ -1,5 +1,9 @@
 const closeBars = '<span class="close-button__bar"></span>'.repeat(3);
 
+// Put together here so spam bots reading the page's code don't find the address
+const myEmail = ["hello", "cletereid.com"].join("@");
+const emailLink = `<a href="mailto:${myEmail}">${myEmail}</a>`;
+
 function initModal(name, closeButtonId) {
     const backdrop = document.getElementById(`${name}-modal`);
     if (!backdrop) return;
@@ -39,7 +43,9 @@ function initModal(name, closeButtonId) {
 
     function open(event) {
         event.preventDefault();
-        lastFocused = event.currentTarget;
+        // A link inside another popup is hidden by now, so go back to whatever opened that popup
+        const trigger = event.currentTarget;
+        lastFocused = trigger.closest('[aria-hidden="true"]') ? document.activeElement : trigger;
         backdrop.classList.add("is-visible");
         backdrop.setAttribute("aria-hidden", "false");
         document.body.classList.add("modal-open");
@@ -57,10 +63,31 @@ function initModal(name, closeButtonId) {
     }
 
     document.querySelectorAll(`.${name}-trigger`).forEach((el) => el.addEventListener("click", open));
+    // A contact link inside this popup closes it first, then the contact form opens
+    dialog.querySelectorAll(".contact-trigger").forEach((el) => el.addEventListener("click", close));
     closeButton.addEventListener("click", close);
     backdrop.addEventListener("click", (event) => {
         if (event.target === backdrop) close();
     });
+}
+
+// Shrinks a photo so it sends quickly. This also drops the location phones save inside photos.
+async function shrinkPhoto(file) {
+    try {
+        const photo = await createImageBitmap(file);
+        const scale = Math.min(1, 2000 / Math.max(photo.width, photo.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(photo.width * scale);
+        canvas.height = Math.round(photo.height * scale);
+        const context = canvas.getContext("2d");
+        context.fillStyle = "#fff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(photo, 0, 0, canvas.width, canvas.height);
+        const small = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+        return small ?? file;
+    } catch {
+        return file; // This browser can't open it (some iPhone photos), so send the original
+    }
 }
 
 // The browser validates the fields first, so this only runs for a valid form.
@@ -85,11 +112,13 @@ function initContactForm() {
         submitButton.textContent = isSending ? "Sending..." : submitLabel;
     }
 
-    function showError() {
+    const photoInput = document.getElementById("photos");
+
+    function showError(message = `Sorry, your message didn't send. Please try again, or email me at ${emailLink}.`) {
         const error = document.createElement("p");
         error.className = "form-error";
         error.setAttribute("role", "alert");
-        error.innerHTML = `Sorry, your message didn't send. Please try again, or email me at <a href="mailto:hello@cletereid.com">hello@cletereid.com</a>.`;
+        error.innerHTML = message;
         submitButton.before(error);
         submitButton.focus();
         error.scrollIntoView({ block: "nearest" });
@@ -98,14 +127,27 @@ function initContactForm() {
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
         form.querySelector(".form-error")?.remove();
+        const photos = Array.from(photoInput.files);
+        if (photos.length > 3) {
+            showError("That's more than 3 photos. Please pick your best 3.");
+            return;
+        }
         setSending(true);
 
         // contact.php uses this to turn away bots that skip the page or fill it in instantly
         const data = new FormData(form);
         data.append("seconds_open", Math.floor((Date.now() - openedAt) / 1000));
 
+        data.delete("photos[]");
+        for (const photo of photos) data.append("photos[]", await shrinkPhoto(photo), photo.name);
+
         try {
             const response = await fetch(form.action, { method: "POST", body: data });
+            if (response.url.includes("error=photos")) {
+                setSending(false);
+                showError("Sorry, one of those photos didn't work. Please use JPG or PNG photos under 8 MB each.");
+                return;
+            }
             if (!response.ok || !response.url.includes("/thanks")) throw new Error("Message not sent");
             window.location.href = response.url;
         } catch {
@@ -113,6 +155,9 @@ function initContactForm() {
             showError();
         }
     });
+
+    // The privacy page links to web/#contact, which opens the form right away
+    if (window.location.hash === "#contact") document.querySelector(".contact-trigger").click();
 }
 
 function initNavToggle() {
@@ -418,7 +463,7 @@ function initPrints() {
             const error = document.createElement("p");
             error.className = "form-error";
             error.setAttribute("role", "alert");
-            error.innerHTML = `Sorry, checkout didn't open, and you haven't been charged. Please try again, or email me at <a href="mailto:hello@cletereid.com">hello@cletereid.com</a>.`;
+            error.innerHTML = `Sorry, checkout didn't open, and you haven't been charged. Please try again, or email me at ${emailLink}.`;
             checkoutButton.parentElement.before(error);
         }
     });
@@ -435,8 +480,8 @@ function initPrints() {
 initPrints();
 initModal("print", "print-close");
 initModal("cart", "cart-close");
+initModal("privacy", "privacy-close"); // before contact, so its message link can close it first
 initModal("contact", "modal-close");
-initModal("privacy", "privacy-close");
 initContactForm();
 initNavToggle();
 initCmsLightbox();
