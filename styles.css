@@ -578,7 +578,7 @@ footer a {
 }
 
 #name-card h1 {
-    width: 84%;
+    width: 92%;
     max-width: 30rem;
     margin: 0 0 clamp(0.75rem, 1.5vw, 1.5rem);
 }
@@ -588,6 +588,14 @@ footer a {
     height: auto;
     /* Centers it: the file has blank space on its left side */
     transform: translateX(-1.2%);
+}
+
+/* Trims the blank space above and below the logo in the square file */
+.logo-square {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 30 / 17;
+    object-fit: cover;
 }
 
 #name-card h2 {
@@ -2667,6 +2675,12 @@ body.landing-page {
     #name-card h1 {
         width: 100%;
         max-width: 24rem;
+    }
+
+    /* Phones show the wide logo here instead, centered like .wordmark */
+    .logo-square {
+        aspect-ratio: auto;
+        transform: translateX(-1.2%);
     }
 
     #name-card h2 {
