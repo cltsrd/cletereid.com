@@ -774,15 +774,34 @@ footer a {
     margin-bottom: 3rem;
 }
 
+/* Same space above and below the text on every card */
+.pricing-card > :first-child,
+.benefit-card > :first-child,
+.compare-block > :first-child,
+.thankyou-card > :first-child,
+.payment-banner > :first-child,
+.project-card-header > :first-child {
+    margin-top: 0;
+}
+
+.pricing-card > :last-child,
+.benefit-card > :last-child,
+.compare-block > :last-child,
+.thankyou-card > :last-child,
+.payment-banner > :last-child,
+.portfolio-project > .project-card:first-child > :last-child {
+    margin-bottom: 0;
+}
+
 .pricing-card {
-    padding: 2.25rem 2rem 2rem;
+    padding: 2.5rem 2rem;
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
 }
 
 .refactor-card {
-    padding: 2rem 2rem 1.75rem;
+    padding: 2.5rem 2rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
@@ -829,7 +848,7 @@ footer a {
 }
 
 .payment-banner {
-    padding: 2rem 2rem 1.75rem;
+    padding: 2.5rem 2rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
@@ -977,7 +996,7 @@ footer a {
 }
 
 .benefit-card {
-    padding: 2.25rem 2rem 2rem;
+    padding: 2.5rem 2rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
@@ -1012,7 +1031,7 @@ footer a {
 }
 
 .compare-block {
-    padding: 2.25rem 2rem 2rem;
+    padding: 2.5rem 2rem;
 }
 
 .compare-block h3 {
@@ -1186,8 +1205,11 @@ footer a {
     align-items: stretch;
 }
 
+/* The text sits in the middle of the card, beside the picture */
 .portfolio-project > .project-card:first-child {
-    padding-bottom: 1.5rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    justify-content: center;
 }
 
 .portfolio-project > .project-card:last-child {
@@ -1222,6 +1244,7 @@ footer a {
 
 .project-details {
     margin-top: 0.5rem;
+    margin-bottom: 0;
     padding-left: 1.1rem;
     font-size: clamp(1rem, 1.2vw, 1.1rem);
     line-height: 1.5;
@@ -1317,8 +1340,7 @@ footer a {
 /* The preview shows the site's desktop layout, or its phone layout at 961px and below */
 .live-frame {
     position: relative;
-    flex: 1 1 auto;
-    aspect-ratio: 11 / 10;
+    flex: 1 1 auto; /* As tall as the text in the card beside it */
     margin-bottom: 0.5rem;
     border: 1px solid rgba(20, 20, 20, 0.35);
     overflow: hidden;
@@ -1588,7 +1610,7 @@ body.privacy-page {
 .thankyou-card {
     width: min(36rem, 100%);
     margin: auto;
-    padding: 2.5rem 2.25rem 2rem;
+    padding: 2.5rem 2.25rem;
     text-align: center;
 }
 

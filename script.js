@@ -301,8 +301,9 @@ function initPreviewScale() {
     const observer = new ResizeObserver((entries) => {
         entries.forEach(({ target }) => {
             const frameWidth = target.clientWidth;
-            // data-width zooms in on a site whose first page has a lot of empty space
-            const desktopWidth = Number(target.dataset.width) || 1366;
+            // data-show-height zooms in on a short page, but keeps that much of its height in view
+            const { showHeight } = target.dataset;
+            const desktopWidth = showHeight ? Math.max(1000, (showHeight * frameWidth) / target.clientHeight) : 1366;
             const siteWidth = smallScreen.matches ? Math.max(phoneWidth, frameWidth) : desktopWidth;
             target.style.setProperty("--preview-width", `${siteWidth}px`);
             target.style.setProperty("--preview-scale", frameWidth / siteWidth);
