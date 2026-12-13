@@ -457,7 +457,8 @@ function initPrints() {
                 body: new URLSearchParams({ cart: JSON.stringify(cart) }),
             });
             if (!response.ok) throw new Error("Checkout not available");
-            window.location.href = (await response.json()).url;
+            // "top" because Stripe's page can't open inside the portfolio's live preview
+            window.top.location.href = (await response.json()).url;
         } catch {
             setLoading(false);
             const error = document.createElement("p");
@@ -488,3 +489,6 @@ initCmsLightbox();
 initBackToTop();
 initPortfolioIframes();
 initPreviewScale();
+
+// Gives this site a light scrollbar when it's shown in the portfolio's live preview
+if (window.self !== window.top) document.documentElement.classList.add("in-preview");

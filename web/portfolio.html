@@ -21,8 +21,8 @@
         <link rel="sitemap" type="application/xml" href="/sitemap.xml">
         <link rel="preload" href="https://use.typekit.net/znc4fta.css" as="style">
         <link rel="stylesheet" href="https://use.typekit.net/znc4fta.css">
-        <link href="../styles.css?v=5.9" rel="stylesheet" media="screen">
-        <script src="../script.js?v=3.4" defer></script>
+        <link href="../styles.css?v=6.5" rel="stylesheet" media="screen">
+        <script src="../script.js?v=3.7" defer></script>
     </head>
     <body>
         <a href="#portfolio-main" class="skip-link">Skip to main content</a>
@@ -47,13 +47,13 @@
                         </button>
                     </div>
                     <nav id="site-nav" class="site-nav">
-                        <a href="index.html"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=3#home"/></svg> Home</a>
-                        <a href="portfolio.html" class="active"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=3#polaroid"/></svg> Portfolio</a>
-                        <a href="pricing.html"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=3#piggy"/></svg> Pricing</a>
-                        <a href="cms.html"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=3#remote"/></svg> What is a CMS?</a>
-                        <a href="why.html"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=3#blocks"/></svg> Why Not a Site Builder?</a>
+                        <a href="index.html"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=4#home"/></svg> Home</a>
+                        <a href="portfolio.html" class="active"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=4#polaroid"/></svg> Portfolio</a>
+                        <a href="pricing.html"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=4#piggy"/></svg> Pricing</a>
+                        <a href="cms.html"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=4#remote"/></svg> What is a CMS?</a>
+                        <a href="why.html"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=4#blocks"/></svg> Why Not a Site Builder?</a>
                         <hr>
-                        <a href="../"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=3#tv"/></svg> All Services</a>
+                        <a href="../"><svg class="nav-icon" aria-hidden="true"><use href="../images/icons.svg?v=4#tv"/></svg> All Services</a>
                     </nav>
                 </section>
             </div>
@@ -72,6 +72,37 @@
                 <p>Moving forward, I'm only curating newer projects and active builds to showcase here. More to come in the upcoming weeks.</p>
             </section>
             <section class="portfolio-grid" aria-label="Project gallery">
+
+                <article class="portfolio-project">
+                    <div class="project-card square-card project-card--white">
+                        <header class="project-card-header">
+                            <h2>Clete Reid Media</h2>
+                            <p class="project-meta">My own site and online store • Atlanta, GA</p>
+                        </header>
+                        <p class="project-summary">
+                            The site you're on now. It brings web design, video, photo prints and graphic design together under one look, with a menu that changes for each service. It's also a working store, where people can pick a print, choose how it's framed and pay securely.
+                        </p>
+                        <ul class="project-details">
+                            <li>Online store with a cart, framing options and quantities</li>
+                            <li>Secure checkout through Stripe, so card numbers never touch the site</li>
+                            <li>Sales tax added automatically by delivery address</li>
+                            <li>Contact form that accepts photos and screens out spam</li>
+                            <li>No monthly store fees, themes or page builders</li>
+                        </ul>
+                    </div>
+                    <div class="project-card square-card project-card--white project-live-preview">
+                        <div class="live-frame">
+                            <div class="iframe-loading" aria-hidden="true">
+                                <div class="loading-spinner"></div>
+                                <p class="loading-text">Loading preview...</p>
+                            </div>
+                            <iframe src="../prints/" loading="lazy" title="Clete Reid Media Live Preview" class="live-iframe"></iframe>
+                        </div>
+                        <a href="../prints/" target="_blank" rel="noopener noreferrer" class="project-live-link">
+                            Visit Live Site <svg class="link-arrow" aria-hidden="true"><use href="../images/icons.svg?v=4#arrow-out"/></svg>
+                        </a>
+                    </div>
+                </article>
 
                 <article class="portfolio-project">
                     <div class="project-card square-card project-card--white">
@@ -99,7 +130,7 @@
                             <iframe src="https://georgiebette.com" loading="lazy" title="Georgie Harris Live Preview" class="live-iframe"></iframe>
                         </div>
                         <a href="https://georgiebette.com" target="_blank" rel="noopener noreferrer" class="project-live-link">
-                            Visit Live Site ↗
+                            Visit Live Site <svg class="link-arrow" aria-hidden="true"><use href="../images/icons.svg?v=4#arrow-out"/></svg>
                         </a>
                     </div>
                 </article>
@@ -172,7 +203,7 @@
             </div>
         </div>
         <button id="back-to-top" type="button" aria-label="Back to top">
-            <svg aria-hidden="true"><use href="../images/icons.svg?v=3#arrow-up"/></svg>
+            <svg aria-hidden="true"><use href="../images/icons.svg?v=4#arrow-up"/></svg>
         </button>
     </body>
 </html>
