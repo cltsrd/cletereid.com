@@ -2,7 +2,7 @@
 
 Source for https://cletereid.com
 
-A hand-built static website. No framework. No build step.
+A custom static website. No framework. No build step.
 
 ## Stack
 - HTML

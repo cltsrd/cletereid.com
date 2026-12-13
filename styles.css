@@ -719,7 +719,7 @@ footer a {
 }
 
 #pricing-main,
-#handcoded-main,
+#custom-main,
 #portfolio-main,
 #cms-main {
     color: var(--color-dark);
@@ -730,7 +730,7 @@ footer a {
 }
 
 .pricing-intro h1,
-.handcoded-intro h1,
+.custom-intro h1,
 .portfolio-intro h1 {
     font-size: clamp(1.92rem, 3.6vw, 2.88rem);
     line-height: 1.2;
@@ -899,7 +899,7 @@ footer a {
 
 .home-cta,
 .portfolio-cta,
-.handcoded-cta,
+.custom-cta,
 .pricing-note {
     display: flex;
     flex-direction: column;
@@ -907,20 +907,20 @@ footer a {
     padding-top: 0.85rem;
 }
 
-.handcoded-cta,
+.custom-cta,
 .pricing-note {
     gap: 1.4rem;
 }
 
 .home-cta .primary-cta,
 .portfolio-cta .primary-cta,
-.handcoded-cta .primary-cta,
+.custom-cta .primary-cta,
 .pricing-note .primary-cta {
     margin: 0;
     align-self: flex-start;
 }
 
-.handcoded-cta p,
+.custom-cta p,
 .pricing-note p {
     margin: 0;
 }
@@ -940,16 +940,16 @@ footer a {
     margin-top: 0;
 }
 
-.handcoded-intro {
+.custom-intro {
     margin-bottom: 3rem;
 }
 
-.handcoded-intro p {
+.custom-intro p {
     font-size: clamp(1.125rem, 1.3vw, 1.2rem);
     line-height: 1.6;
 }
 
-.handcoded-benefits {
+.custom-benefits {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2.5rem;
@@ -975,12 +975,12 @@ footer a {
     line-height: 1.6;
 }
 
-.handcoded-compare {
+.custom-compare {
     margin-top: 1.5rem;
     margin-bottom: 3rem;
 }
 
-.handcoded-compare h2 {
+.custom-compare h2 {
     font-size: clamp(1.56rem, 2.64vw, 2.16rem);
     margin-bottom: 1.5rem;
 }
@@ -1013,7 +1013,7 @@ footer a {
     color: var(--color-dark);
 }
 
-.handcoded-acknowledge,
+.custom-acknowledge,
 .cms-acknowledge {
     margin-top: 2rem;
     margin-bottom: 3rem;
@@ -1058,12 +1058,12 @@ footer a {
     margin-bottom: 0;
 }
 
-.handcoded-concerns {
+.custom-concerns {
     margin-top: 2rem;
     margin-bottom: 3rem;
 }
 
-.handcoded-concerns h2,
+.custom-concerns h2,
 .cms-features h2,
 .cms-questions h2 {
     font-size: clamp(1.56rem, 2.64vw, 2.16rem);
@@ -2306,7 +2306,7 @@ body.landing-page {
         max-width: none;
     }
 
-    .handcoded-benefits {
+    .custom-benefits {
         gap: 1.5rem;
     }
 
@@ -2450,7 +2450,7 @@ body.landing-page {
 
     main h1,
     .pricing-intro h1,
-    .handcoded-intro h1,
+    .custom-intro h1,
     .portfolio-intro h1,
     .cms-intro h1,
     .thankyou-card h1 {
@@ -2458,7 +2458,7 @@ body.landing-page {
         line-height: 1.25;
     }
 
-    .handcoded-benefits {
+    .custom-benefits {
         grid-template-columns: 1fr;
     }
 
@@ -2470,7 +2470,7 @@ body.landing-page {
         gap: 1.5rem;
     }
 
-    .handcoded-acknowledge,
+    .custom-acknowledge,
     .cms-acknowledge {
         grid-template-columns: 1fr;
     }
@@ -2685,7 +2685,7 @@ body.landing-page {
 
     .home-cta .primary-cta,
     .portfolio-cta .primary-cta,
-    .handcoded-cta .primary-cta,
+    .custom-cta .primary-cta,
     .pricing-note .primary-cta {
         align-self: center;
     }
