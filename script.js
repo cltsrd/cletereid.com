@@ -284,13 +284,14 @@ function initPortfolioIframes() {
 
 // Shows live previews at a real screen width, shrunk to fit their card (see .live-frame in styles.css)
 function initPreviewScale() {
-    const desktopWidth = 1366;
     const phoneWidth = 390;
     const smallScreen = window.matchMedia("(max-width: 961px)");
 
     const observer = new ResizeObserver((entries) => {
         entries.forEach(({ target }) => {
             const frameWidth = target.clientWidth;
+            // data-width zooms in on a site whose first page has a lot of empty space
+            const desktopWidth = Number(target.dataset.width) || 1366;
             const siteWidth = smallScreen.matches ? Math.max(phoneWidth, frameWidth) : desktopWidth;
             target.style.setProperty("--preview-width", `${siteWidth}px`);
             target.style.setProperty("--preview-scale", frameWidth / siteWidth);
