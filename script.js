@@ -379,7 +379,7 @@ function initPrints() {
         try {
             // Phones and most computers have their own share menu. Others get the link copied.
             if (navigator.share) {
-                await navigator.share({ title: text, text: `${text}\n`, url: link }); // \n leaves a space above the link
+                await navigator.share({ title: text, text: `${text}\n\n`, url: link }); // \n\n leaves a blank line above the link
                 return;
             }
             await navigator.clipboard.writeText(link);
