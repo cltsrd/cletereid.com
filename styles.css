@@ -1454,6 +1454,21 @@ footer a {
     text-align: left;
 }
 
+/* Same look as the privacy page */
+#privacy-dialog {
+    padding: 2.5rem 2.25rem;
+}
+
+#privacy-header {
+    padding-bottom: 0;
+}
+
+#privacy-title {
+    margin: 0;
+    font-size: clamp(1.92rem, 3.6vw, 2.76rem);
+    line-height: 1.2;
+}
+
 #modal-header h2,
 #privacy-header h2 {
     text-align: left;
@@ -1462,12 +1477,12 @@ footer a {
 .privacy-content {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 2rem;
     text-align: left;
 }
 
 .privacy-content p {
-    font-size: clamp(1.125rem, 1.3vw, 1.25rem);
+    font-size: clamp(1.125rem, 1.3vw, 1.2rem);
     line-height: 1.6;
     margin: 0;
     text-align: left;
@@ -1630,8 +1645,15 @@ body.privacy-page {
     margin-top: 0.5rem;
 }
 
+/* Left aligned, like the privacy popup */
+.privacy-page .thankyou-card {
+    color: var(--color-dark);
+    text-align: left;
+}
+
 .delete-message {
     color: var(--color-teal);
+    text-decoration: underline;
 }
 
 .cms-intro {
@@ -2577,7 +2599,8 @@ body.landing-page {
     .custom-intro h1,
     .portfolio-intro h1,
     .cms-intro h1,
-    .thankyou-card h1 {
+    .thankyou-card h1,
+    #privacy-title {
         font-size: 2.52rem;
         line-height: 1.25;
     }
