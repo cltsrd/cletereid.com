@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
     <head>
-        <title>Clete Reid | Real Estate Video</title>
+        <title>Real Estate Video in Atlanta, GA | Clete Reid</title>
         <meta charset="utf-8">
         <meta name="author" content="https://cletereid.com">
         <meta name="description" content="Professional real estate video for listings in the Atlanta, GA area. Polished 60–90 second property videos that help homes stand out online, for a flat $300.">
@@ -20,8 +20,35 @@
         <link rel="manifest" href="/site.webmanifest">
         <link rel="preload" href="https://use.typekit.net/znc4fta.css" as="style">
         <link rel="stylesheet" href="https://use.typekit.net/znc4fta.css">
-        <link href="../styles.css?v=7.4" rel="stylesheet" media="screen">
+        <link href="../styles.css?v=7.5" rel="stylesheet" media="screen">
         <script src="../script.js?v=4.4" defer></script>
+        <!-- Business details for search engines -->
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Service",
+                    "name": "Listing Video",
+                    "serviceType": "Real estate video",
+                    "url": "https://cletereid.com/video/",
+                    "description": "A finished 60–90 second property video, filmed on site and delivered in 4K.",
+                    "provider": {
+                        "@type": "ProfessionalService",
+                        "@id": "https://cletereid.com/#business",
+                        "name": "Clete Reid Media",
+                        "url": "https://cletereid.com/"
+                    },
+                    "areaServed": "Atlanta, GA area",
+                    "offers": {
+                        "@type": "Offer",
+                        "price": "300",
+                        "priceCurrency": "USD"
+                    }
+                }
+            ]
+        }
+        </script>
     </head>
     <body>
         <a href="#video-main" class="skip-link">Skip to main content</a>
@@ -29,12 +56,12 @@
             <div id="header-cards">
                 <section id="name-card" class="square-card">
                     <a href="index.html" id="name-link">
-                        <h1>
+                        <div class="name-logo">
                             <picture>
                                 <source media="(max-width: 699px)" srcset="../images/wordmark_white.svg" width="1053" height="218">
                                 <img src="../images/logo_square_white.svg" width="1200" height="1200" alt="Clete Reid Media" class="logo-square">
                             </picture>
-                        </h1>
+                        </div>
                         <h2>Real Estate Video</h2>
                     </a>
                 </section>

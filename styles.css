@@ -532,10 +532,6 @@ footer a {
     gap: clamp(1.5rem, 2.8vw, 2.5rem);
 }
 
-#site-header h1 {
-    margin-top: 0;
-}
-
 /* Same size and layout on every page. The name card stretches to match. */
 #links-card {
     width: 100%;
@@ -578,7 +574,7 @@ footer a {
     box-shadow: var(--shadow-button-active);
 }
 
-#name-card h1 {
+#name-card .name-logo {
     width: 92%;
     max-width: 30rem;
     margin: 0 0 clamp(0.75rem, 1.5vw, 1.5rem);
@@ -2774,7 +2770,7 @@ body.landing-page {
         padding: 2.75rem 1.5rem 2.5rem;
     }
 
-    #name-card h1 {
+    #name-card .name-logo {
         width: 100%;
         max-width: 24rem;
     }
