@@ -206,7 +206,7 @@ function initLightbox() {
     let lastFocused = null;
 
     function open(img) {
-        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.src = img.dataset.large || img.currentSrc || img.src;
         lightboxImg.alt = img.alt;
         document.body.classList.add("cms-no-scroll");
         lightbox.classList.add("is-open");
@@ -354,6 +354,7 @@ function initPrints() {
         const isFramed = finish === "framed";
 
         image.src = `../images/prints/web/${photo.photo}${isFramed ? "_framed" : ""}.webp`;
+        image.dataset.large = `../images/prints/web/${photo.photo}.webp`; // Enlarging always shows just the photo, no frame
         image.alt = photo.alt;
         image.setAttribute("aria-label", `${photo.alt}. Click to enlarge`);
         image.classList.toggle("is-framed", isFramed);

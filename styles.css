@@ -1792,9 +1792,9 @@ body.privacy-page {
     object-fit: contain;
 }
 
-/* In the shop: darker, to hide the popup behind it, and square corners like the real frame and print */
+/* In the shop: darker, to hide the popup behind it, and square corners like the real print */
 #print-modal ~ .cms-lightbox {
-    background: rgba(0, 0, 0, 0.88);
+    background: rgba(0, 0, 0, 0.96);
 }
 
 #print-modal ~ .cms-lightbox .cms-lightbox__img {
