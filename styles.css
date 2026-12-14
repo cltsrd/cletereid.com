@@ -1695,6 +1695,12 @@ body.privacy-page {
     height: auto;
 }
 
+/* These open larger when clicked */
+.cms-image,
+#print-image {
+    cursor: zoom-in;
+}
+
 .cms-image-wrap {
     display: flex;
     flex-direction: column;
@@ -1765,6 +1771,7 @@ body.privacy-page {
 .cms-lightbox.is-open {
     opacity: 1;
     visibility: visible;
+    transition: opacity var(--transition-modal); /* Visible right away, so the close button can take focus */
 }
 
 .cms-lightbox__inner {
@@ -1783,6 +1790,15 @@ body.privacy-page {
     width: auto;
     height: auto;
     object-fit: contain;
+}
+
+/* In the shop: darker, to hide the popup behind it, and square corners like the real frame and print */
+#print-modal ~ .cms-lightbox {
+    background: rgba(0, 0, 0, 0.88);
+}
+
+#print-modal ~ .cms-lightbox .cms-lightbox__img {
+    border-radius: 0;
 }
 
 .cms-lightbox__close {

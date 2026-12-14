@@ -183,8 +183,9 @@ function initNavToggle() {
     });
 }
 
-function initCmsLightbox() {
-    const images = document.querySelectorAll("#cms-main img.cms-image");
+// Click to enlarge, for the screenshots on the CMS page and the photo in the print popup
+function initLightbox() {
+    const images = document.querySelectorAll("#cms-main img.cms-image, #print-image");
     if (!images.length) return;
 
     const lightbox = document.createElement("div");
@@ -201,12 +202,16 @@ function initCmsLightbox() {
     document.body.appendChild(lightbox);
 
     const lightboxImg = lightbox.querySelector(".cms-lightbox__img");
+    const closeButton = lightbox.querySelector(".cms-lightbox__close");
+    let lastFocused = null;
 
     function open(img) {
         lightboxImg.src = img.currentSrc || img.src;
         lightboxImg.alt = img.alt;
         document.body.classList.add("cms-no-scroll");
         lightbox.classList.add("is-open");
+        lastFocused = img;
+        closeButton.focus();
     }
 
     function close() {
@@ -214,15 +219,25 @@ function initCmsLightbox() {
         document.body.classList.remove("cms-no-scroll");
         lightboxImg.removeAttribute("src");
         lightboxImg.alt = "";
+        lastFocused.focus();
     }
 
     lightbox.addEventListener("click", (event) => {
         if (event.target === lightbox) close();
     });
-    lightbox.querySelector(".cms-lightbox__close").addEventListener("click", close);
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") close();
-    });
+    closeButton.addEventListener("click", close);
+    // Runs before the print popup's own keys, so Escape only closes the larger photo
+    document.addEventListener(
+        "keydown",
+        (event) => {
+            if (!lightbox.classList.contains("is-open")) return;
+            if (event.key === "Escape") close();
+            else if (event.key === "Tab") event.preventDefault(); // The close button is the only thing to tab to
+            else return;
+            event.stopImmediatePropagation();
+        },
+        true
+    );
 
     images.forEach((img) => {
         img.setAttribute("tabindex", "0");
@@ -240,7 +255,7 @@ function initCmsLightbox() {
         const hint = document.createElement("p");
         hint.className = "cms-caption-sub";
         hint.innerHTML = "<em>Click Image to Enlarge</em>";
-        img.parentElement.querySelector(".cms-caption").after(hint);
+        img.parentElement.querySelector(".cms-caption, #print-caption").after(hint);
     });
 }
 
@@ -340,6 +355,7 @@ function initPrints() {
 
         image.src = `../images/prints/web/${photo.photo}${isFramed ? "_framed" : ""}.webp`;
         image.alt = photo.alt;
+        image.setAttribute("aria-label", `${photo.alt}. Click to enlarge`);
         image.classList.toggle("is-framed", isFramed);
         byId("print-caption").textContent = isFramed
             ? "Shown as a framed 12x18. On an 8x12, the frame and mat look wider around the photo."
@@ -535,7 +551,7 @@ initModal("privacy", "privacy-close"); // before contact, so its message link ca
 initModal("contact", "modal-close");
 initContactForm();
 initNavToggle();
-initCmsLightbox();
+initLightbox();
 initBackToTop();
 initPortfolioIframes();
 initPreviewScale();
