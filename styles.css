@@ -2463,6 +2463,14 @@ body.landing-page {
     margin: 0;
 }
 
+/* Stripe's own badge, under the checkout button */
+.stripe-badge {
+    display: block;
+    width: 7.5rem;
+    height: auto;
+    margin-top: 0.9rem;
+}
+
 /* —— Video page —— */
 .video-sample {
     max-width: 60rem;
