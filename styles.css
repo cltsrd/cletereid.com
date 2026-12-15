@@ -361,17 +361,16 @@ footer a {
 
 .footer-social {
     display: flex;
-    gap: 1rem;
-    margin-left: var(--page-margin);
-    margin-top: 0.5rem;
-    margin-bottom: 1.5rem;
+    /* The links' padding makes the space between icons and gives a bigger area to tap */
+    margin-left: calc(var(--page-margin) - 0.5rem);
+    margin-bottom: 1rem;
 }
 
 .social-link {
     display: inline-block;
     text-decoration: none;
     margin: 0;
-    padding: 0;
+    padding: 0.5rem;
     transition: transform var(--transition-base), filter var(--transition-base);
 }
 
