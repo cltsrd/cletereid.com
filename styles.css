@@ -184,6 +184,25 @@ main a:hover {
     color: var(--color-orange);
 }
 
+/* Points down, for links further down the same page */
+.link-arrow--down {
+    transform: rotate(90deg);
+}
+
+/* "Jump to" links under the shop intro. On narrow screens a link that wraps starts at the left */
+.jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    font-size: clamp(0.9rem, 1.1vw, 1rem);
+}
+
+/* Just a space between "Jump to:" and the first link */
+.jump-links span {
+    margin-right: -0.7rem;
+}
+
 .pricing-link {
     display: inline-block;
     color: var(--color-teal);
