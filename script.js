@@ -353,8 +353,9 @@ function initPrints() {
         const { finish, size, quantity } = getChoice();
         const isFramed = finish === "framed";
 
-        image.src = `../images/prints/web/${photo.photo}${isFramed ? "_framed" : ""}.webp`;
-        image.dataset.large = `../images/prints/web/${photo.photo}.webp`; // Enlarging always shows just the photo, no frame
+        // The popup shows the full-quality JPEGs, exactly as exported. The grid and cart use small web copies
+        image.src = `../images/prints/full/${photo.photo}${isFramed ? "_framed" : ""}.jpg`;
+        image.dataset.large = `../images/prints/full/${photo.photo}.jpg`; // Enlarging always shows just the photo, no frame
         image.alt = photo.alt;
         image.setAttribute("aria-label", `${photo.alt}. Click to enlarge`);
         image.classList.toggle("is-framed", isFramed);
