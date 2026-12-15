@@ -150,7 +150,7 @@ main h1 {
 main h2 {
     font-size: clamp(1.8rem, 2.64vw, 2.16rem);
     line-height: 1.3;
-    margin-top: 2rem;
+    margin-top: 3rem;
     margin-bottom: 0.75rem;
 }
 
@@ -248,43 +248,61 @@ main .primary-cta {
 .about-me-section {
     display: flex;
     gap: 3rem;
+    margin-top: 3rem;
+    /* Room for the caption under Milton, then the usual gap */
+    margin-bottom: calc(3rem + 2.4rem);
+}
+
+.about-me-content > h2:first-child {
+    margin-top: 0;
 }
 
 .about-me-content {
     flex: 1;
 }
 
+.about-me-content > :last-child {
+    margin-bottom: 0;
+}
+
 .milton-figure {
-    /* Lines the photo up with the first paragraph: the heading's margins and height (see main h2),
+    /* Lines the photo up with the first paragraph: the heading's height and bottom margin (see main h2),
        plus the small space above the first line of text */
-    margin: calc(2.75rem + 1.3 * clamp(1.8rem, 2.64vw, 2.16rem) + 0.45rem) 0 0;
+    margin: calc(0.75rem + 1.3 * clamp(1.8rem, 2.64vw, 2.16rem) + 0.45rem) 0 0;
     width: 22rem;
     flex-shrink: 0;
+    position: relative;
     display: flex;
     flex-direction: column;
     text-align: center;
 }
 
+/* The photo ends where the text ends, cropped to fit */
 .milton-image {
     width: 100%;
     flex: 1 1 auto;
+    min-height: 0;
+    height: 0;
     object-fit: cover;
+    object-position: 50% 35%;
     box-shadow: var(--shadow-card);
 }
 
 /* For a photo that's wider than it is tall */
 .milton-figure--wide {
     width: 30rem;
-    align-self: flex-start;
 }
 
 .milton-figure--wide .milton-image {
-    flex: none;
-    height: auto;
-    aspect-ratio: 3 / 2;
+    object-position: 50% 50%;
 }
 
+/* The caption hangs just below the photo */
 .milton-figure figcaption {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     margin-top: 0.75rem;
     font-size: clamp(0.95rem, 1.1vw, 1.05rem);
     color: var(--color-dark);
@@ -947,6 +965,15 @@ footer a {
     gap: 1.4rem;
 }
 
+/* Closing sections that follow cards get the same gap as any other section */
+.custom-cta,
+.portfolio-cta,
+.pricing-note,
+.portfolio-alert + .home-cta {
+    margin-top: 3rem;
+    padding-top: 0;
+}
+
 .home-cta .primary-cta,
 .portfolio-cta .primary-cta,
 .custom-cta .primary-cta,
@@ -1050,7 +1077,7 @@ footer a {
 
 .custom-acknowledge,
 .cms-acknowledge {
-    margin-top: 2rem;
+    margin-top: 3rem;
     margin-bottom: 3rem;
     display: grid;
     grid-template-columns: calc((100% - 2.5rem) / 2) 1fr;
@@ -1094,7 +1121,7 @@ footer a {
 }
 
 .custom-concerns {
-    margin-top: 2rem;
+    margin-top: 3rem;
     margin-bottom: 3rem;
 }
 
@@ -1102,7 +1129,7 @@ footer a {
 .cms-features h2,
 .cms-questions h2 {
     font-size: clamp(1.56rem, 2.64vw, 2.16rem);
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
     color: var(--color-dark);
 }
 
@@ -1135,7 +1162,7 @@ footer a {
 
 .portfolio-intro {
     max-width: 46rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 3rem;
 }
 
 .portfolio-alert {
@@ -1147,7 +1174,7 @@ footer a {
     color: var(--color-cream);
     padding: 1.5rem 1.5rem 1.35rem;
     width: calc((100% - 2.5rem) / 2);
-    margin-bottom: 2.5rem;
+    margin-bottom: 3rem;
 }
 
 .portfolio-alert-header {
@@ -1190,14 +1217,13 @@ footer a {
 .portfolio-grid {
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    gap: 3rem;
 }
 
 .portfolio-project {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2.5rem;
-    margin-bottom: 1.5rem;
     align-items: stretch;
 }
 
@@ -2012,7 +2038,7 @@ body.landing-page {
 
 .print-details,
 .print-policy {
-    margin-top: 4rem;
+    margin-top: 3rem;
 }
 
 .print-details h2,
@@ -2091,7 +2117,7 @@ body.landing-page {
 
 .print-about,
 .print-question {
-    margin-top: 4rem;
+    margin-top: 3rem;
 }
 
 .print-policy h2,
@@ -2109,7 +2135,6 @@ body.landing-page {
 .photo-collage {
     position: relative;
     aspect-ratio: 10 / 7;
-    margin-top: 1rem;
 }
 
 .collage-photo {
@@ -2470,7 +2495,7 @@ body.landing-page {
 
 .pricing-grid.video-pricing {
     grid-template-columns: minmax(0, 28rem);
-    margin: 2rem 0;
+    margin: 3rem 0;
 }
 
 @media (min-width: 700px) {
@@ -2704,6 +2729,7 @@ body.landing-page {
 
     .about-me-section {
         gap: 2rem;
+        margin-bottom: 3rem; /* The caption takes up its own space here */
     }
 
     .milton-figure {
@@ -2713,11 +2739,20 @@ body.landing-page {
 
     .milton-image {
         flex: none;
+        height: auto;
         aspect-ratio: 3 / 4;
     }
 
     .milton-figure--wide {
         width: 18rem;
+    }
+
+    .milton-figure--wide .milton-image {
+        aspect-ratio: 3 / 2;
+    }
+
+    .milton-figure figcaption {
+        position: static;
     }
 
     .video-sample {
