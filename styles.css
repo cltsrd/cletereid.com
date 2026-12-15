@@ -27,6 +27,7 @@
        Media inside a card stays square, like the TV's screen. */
     --radius: clamp(0.9rem, 1.4vw, 1.5rem);
     --radius-small: 0.5rem;
+    --radius-bar: 1px; /* Menu and close bars: rounded like the cards, not fully round */
 
     --transition-base: 0.16s ease;
     --transition-slow: 0.2s ease;
@@ -753,7 +754,7 @@ footer a {
     width: 24px;
     height: 3px;
     background-color: var(--color-cream);
-    border-radius: 999px;
+    border-radius: var(--radius-bar);
     transform-origin: center;
     transition: transform var(--transition-slow), opacity var(--transition-slow);
 }
@@ -1472,6 +1473,7 @@ footer a {
     width: 24px;
     height: 3px;
     background-color: var(--color-dark);
+    border-radius: var(--radius-bar);
     transform-origin: center;
     transition: transform var(--transition-slow), opacity var(--transition-slow);
 }
@@ -2642,7 +2644,6 @@ body.landing-page {
 
     .nav-toggle-bar {
         width: 32px;
-        border-radius: 0;
     }
 
     .nav-toggle.is-active .nav-toggle-bar:nth-child(1) {
