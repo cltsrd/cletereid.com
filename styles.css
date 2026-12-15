@@ -1952,6 +1952,10 @@ body.landing-page {
     transform: translateX(4px);
 }
 
+.landing-main .landing-back {
+    margin-top: 2.5rem;
+}
+
 /* —— Pages under construction —— */
 .landing-main .portfolio-alert {
     width: min(34rem, 100%);
@@ -2099,6 +2103,46 @@ body.landing-page {
 .print-about p:last-child {
     margin-bottom: 0;
 }
+
+/* —— Custom photos page —— */
+/* A loose pile of prints. Each photo is placed by hand below */
+.photo-collage {
+    position: relative;
+    aspect-ratio: 10 / 7;
+    margin-top: 1rem;
+}
+
+.collage-photo {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: auto;
+    padding: clamp(4px, 0.7vw, 10px);
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transform: rotate(var(--r));
+    transition: transform var(--transition-base);
+}
+
+/* Hovering lifts a photo to the top of the pile */
+.collage-photo:hover {
+    z-index: 2;
+    transform: rotate(0deg) scale(1.04);
+}
+
+.collage-photo:nth-child(1)  { --x: 1%;  --y: 3%;  --w: 28%; --r: -4deg; }
+.collage-photo:nth-child(2)  { --x: 26%; --y: 0%;  --w: 15%; --r: 3deg; }
+.collage-photo:nth-child(3)  { --x: 39%; --y: 5%;  --w: 28%; --r: -2deg; }
+.collage-photo:nth-child(4)  { --x: 68%; --y: 1%;  --w: 30%; --r: 3deg; }
+.collage-photo:nth-child(5)  { --x: 0%;  --y: 36%; --w: 28%; --r: 3deg; }
+.collage-photo:nth-child(6)  { --x: 26%; --y: 33%; --w: 24%; --r: -5deg; }
+.collage-photo:nth-child(7)  { --x: 48%; --y: 28%; --w: 16%; --r: 4deg; }
+.collage-photo:nth-child(8)  { --x: 64%; --y: 36%; --w: 30%; --r: -2deg; }
+.collage-photo:nth-child(9)  { --x: 3%;  --y: 66%; --w: 28%; --r: -3deg; }
+.collage-photo:nth-child(10) { --x: 29%; --y: 60%; --w: 15%; --r: 4deg; }
+.collage-photo:nth-child(11) { --x: 45%; --y: 67%; --w: 27%; --r: 2deg; }
+.collage-photo:nth-child(12) { --x: 69%; --y: 64%; --w: 29%; --r: -4deg; }
 
 /* The print popup */
 #print-dialog {
@@ -2746,6 +2790,27 @@ body.landing-page {
 @media (max-width: 699px) {
     .print-grid {
         gap: 1rem;
+    }
+
+    /* The pile becomes a tight grid of three, still a little overlapped */
+    .photo-collage {
+        aspect-ratio: auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 0.25rem;
+    }
+
+    .collage-photo,
+    .collage-photo:hover {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 112%;
+        margin: -6% -6%;
+        padding: 3px;
+        aspect-ratio: 1;
+        object-fit: cover;
+        transform: rotate(calc(var(--r) / 2));
     }
 
     .print-policy {
