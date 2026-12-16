@@ -587,7 +587,20 @@ footer a {
     height: auto;
     transform: rotate(-6deg);
     filter: drop-shadow(0 6px 9px rgba(0, 0, 0, 0.3));
-    /* Cuts the shadow off around the tape, which lies flat. The points trace the tape's crooked edges; the photo starts 5.6% down */
+    /* A taped photo lies flat under the tape and lifts toward the bottom, so its shadow fades in from top to bottom.
+       The first mask layer keeps the photo itself, about 10% to 90% across. The second fades in the shadow beside it.
+       The padding gives the shadow room below the photo, and the negative margin keeps the layout the same */
+    padding-bottom: 24px;
+    margin-bottom: -24px;
+    -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(to bottom, transparent 8%, rgba(0, 0, 0, 0.35) 40%, #000 85%);
+    mask-image: linear-gradient(#000, #000), linear-gradient(to bottom, transparent 8%, rgba(0, 0, 0, 0.35) 40%, #000 85%);
+    -webkit-mask-size: 80.2% calc(100% - 24px), 100% 100%;
+    mask-size: 80.2% calc(100% - 24px), 100% 100%;
+    -webkit-mask-position: 50% 0, 0 0;
+    mask-position: 50% 0, 0 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    /* The tape lies flat too, so the points trace its crooked edges and it casts no shadow. The photo starts 5.6% down */
     clip-path: polygon(-8% 5.6%, 34.6% 5.6%, 35.1% 3.2%, 35.6% 1.6%, 36.8% 1.2%, 67.1% 1.2%, 67.2% 2.9%, 65.7% 5.6%, 108% 5.6%, 108% 112%, -8% 112%);
     position: relative;
     top: -10px;
