@@ -386,6 +386,21 @@ footer a {
     margin-bottom: 1rem;
 }
 
+/* Credit for a Polaroid photo whose license asks for one */
+.photo-credit {
+    margin: 0 var(--page-margin) 1.25rem;
+    max-width: 40rem;
+    font-size: clamp(0.75rem, 0.85vw, 0.85rem);
+    line-height: 1.5;
+    opacity: 0.75;
+}
+
+footer .photo-credit a {
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+}
+
 .social-link {
     display: inline-block;
     text-decoration: none;
@@ -3017,6 +3032,10 @@ body.landing-page {
     footer a,
     .footer-social {
         margin-left: 0;
+    }
+
+    .photo-credit {
+        margin: 0 var(--page-margin) 5.5rem; /* Clears the back to top button */
     }
 
     footer small {
