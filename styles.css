@@ -379,26 +379,34 @@ footer a {
     width: fit-content;
 }
 
+/* Privacy Policy and Photo Credits side by side */
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0 var(--page-margin) 1.5rem;
+}
+
+.footer-links a {
+    margin: 0;
+}
+
+/* The photo list on the credits page */
+.credits-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    line-height: 1.5;
+}
+
 .footer-social {
     display: flex;
     /* The links' padding makes the space between icons and gives a bigger area to tap */
     margin-left: calc(var(--page-margin) - 0.5rem);
     margin-bottom: 1rem;
-}
-
-/* Credit for a Polaroid photo whose license asks for one */
-.photo-credit {
-    margin: 0 var(--page-margin) 1.25rem;
-    max-width: 40rem;
-    font-size: clamp(0.75rem, 0.85vw, 0.85rem);
-    line-height: 1.5;
-    opacity: 0.75;
-}
-
-footer .photo-credit a {
-    display: inline;
-    margin: 0;
-    font-size: inherit;
 }
 
 .social-link {
@@ -600,7 +608,7 @@ footer .photo-credit a {
     width: 94%;
     max-width: 440px;
     height: auto;
-    transform: rotate(-6deg);
+    transform: rotate(var(--tilt, -6deg)); /* Each page sets its own --tilt so they look placed by hand */
     filter: drop-shadow(0 6px 9px rgba(0, 0, 0, 0.3));
     /* A taped photo lies flat under the tape and lifts toward the bottom, so its shadow fades in from top to bottom.
        The first mask layer keeps the photo itself, about 10% to 90% across. The second fades in the shadow beside it.
@@ -3034,8 +3042,9 @@ body.landing-page {
         margin-left: 0;
     }
 
-    .photo-credit {
-        margin: 0 var(--page-margin) 5.5rem; /* Clears the back to top button */
+    .footer-links {
+        margin: 0 0 1.5rem;
+        justify-content: center;
     }
 
     footer small {
