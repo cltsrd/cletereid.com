@@ -545,6 +545,34 @@ function initPrints() {
     });
 }
 
+// Keeps Milton's photo square and as tall as the text beside it, on desktop only
+function initMiltonSquare() {
+    const figure = document.querySelector(".milton-figure");
+    if (!figure) return;
+    const img = figure.querySelector(".milton-image");
+    const desktop = window.matchMedia("(min-width: 962px)");
+    let frame = 0;
+    const fit = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+            figure.classList.remove("is-capped");
+            if (!desktop.matches) {
+                figure.style.removeProperty("--milton-size");
+                return;
+            }
+            // The text rewraps as the photo changes width, so it takes a few passes to settle
+            for (let i = 0; i < 6; i++) {
+                const height = Math.round(img.getBoundingClientRect().height);
+                if (Math.abs(height - figure.offsetWidth) <= 1) break;
+                figure.style.setProperty("--milton-size", `${height}px`);
+            }
+            if (Math.abs(img.getBoundingClientRect().height - figure.offsetWidth) > 1) figure.classList.add("is-capped");
+        });
+    };
+    new ResizeObserver(fit).observe(figure.parentElement);
+    desktop.addEventListener("change", fit);
+}
+
 // Loaded with "defer", so the page is already parsed when this runs
 initPrints();
 initModal("print", "print-close");
@@ -557,6 +585,7 @@ initLightbox();
 initBackToTop();
 initPortfolioIframes();
 initPreviewScale();
+initMiltonSquare();
 
 // Gives this site a light scrollbar when it's shown in the portfolio's live preview
 if (window.self !== window.top) document.documentElement.classList.add("in-preview");

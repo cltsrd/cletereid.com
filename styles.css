@@ -289,7 +289,8 @@ main .primary-cta {
     /* Lines the photo up with the first paragraph: the heading's height and bottom margin (see main h2),
        plus the small space above the first line of text */
     margin: calc(0.75rem + 1.3 * clamp(1.8rem, 2.64vw, 2.16rem) + 0.45rem) 0 0;
-    width: 22rem;
+    /* Square: script.js sets --milton-size to the text's height. Capped so the text keeps room */
+    width: clamp(15rem, var(--milton-size, 22rem), 40%);
     flex-shrink: 0;
     position: relative;
     display: flex;
@@ -308,13 +309,15 @@ main .primary-cta {
     box-shadow: var(--shadow-card);
 }
 
-/* For a photo that's wider than it is tall */
-.milton-figure--wide {
-    width: 30rem;
+/* When the cap kicks in, the photo stays square and sits at the top, caption right under it */
+.milton-figure.is-capped {
+    align-self: flex-start;
 }
 
-.milton-figure--wide .milton-image {
-    object-position: 50% 50%;
+.milton-figure.is-capped .milton-image {
+    flex: none;
+    height: auto;
+    aspect-ratio: 1 / 1;
 }
 
 /* The caption hangs just below the photo */
@@ -2607,13 +2610,6 @@ body.landing-page {
         padding: 1.75rem 1.5rem;
     }
 
-    .milton-figure {
-        width: 17rem;
-    }
-
-    .milton-figure--wide {
-        width: 22rem;
-    }
 }
 
 /* Tablets and phones: stacked header with a menu button */
@@ -2805,15 +2801,7 @@ body.landing-page {
     .milton-image {
         flex: none;
         height: auto;
-        aspect-ratio: 3 / 4;
-    }
-
-    .milton-figure--wide {
-        width: 18rem;
-    }
-
-    .milton-figure--wide .milton-image {
-        aspect-ratio: 3 / 2;
+        aspect-ratio: 1 / 1;
     }
 
     .milton-figure figcaption {
@@ -3015,10 +3003,6 @@ body.landing-page {
         max-width: 22rem;
         margin: 0 auto;
         align-self: center;
-    }
-
-    .milton-figure--wide {
-        max-width: none;
     }
 
     .home-cta .primary-cta,
