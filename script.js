@@ -185,7 +185,7 @@ function initNavToggle() {
 
 // Click to enlarge, for the screenshots on the CMS page and the photo in the print popup
 function initLightbox() {
-    const images = document.querySelectorAll("#cms-main img.cms-image, #print-image");
+    const images = document.querySelectorAll("#cms-main img.cms-image, #print-image, .mockup-shot");
     if (!images.length) return;
 
     const lightbox = document.createElement("div");
@@ -252,10 +252,13 @@ function initLightbox() {
             }
         });
 
+        // The portfolio screenshots have their own hint in the page
+        const caption = img.parentElement.querySelector(".cms-caption, #print-caption");
+        if (!caption) return;
         const hint = document.createElement("p");
         hint.className = "cms-caption-sub";
         hint.innerHTML = "<em>Click Image to Enlarge</em>";
-        img.parentElement.querySelector(".cms-caption, #print-caption").after(hint);
+        caption.after(hint);
     });
 }
 
@@ -545,6 +548,32 @@ function initPrints() {
     });
 }
 
+// Before and after: drag anywhere on the photo, or use the arrow keys once it's focused
+function initBeforeAfter() {
+    document.querySelectorAll(".ba-slider").forEach((slider) => {
+        const range = slider.querySelector(".ba-range");
+        const set = (percent) => {
+            const value = Math.min(100, Math.max(0, percent));
+            slider.style.setProperty("--pos", `${value}%`);
+            range.value = Math.round(value);
+        };
+        const fromPointer = (event) => {
+            const box = slider.getBoundingClientRect();
+            set(((event.clientX - box.left) / box.width) * 100);
+        };
+        range.addEventListener("input", () => set(Number(range.value)));
+        slider.addEventListener("pointerdown", (event) => {
+            if (event.button !== 0) return;
+            slider.setPointerCapture(event.pointerId);
+            // On touch, wait for a drag, so a tap that starts a scroll doesn't jump the line
+            if (event.pointerType !== "touch") fromPointer(event);
+        });
+        slider.addEventListener("pointermove", (event) => {
+            if (slider.hasPointerCapture(event.pointerId)) fromPointer(event);
+        });
+    });
+}
+
 // Keeps Milton's photo square and as tall as the text beside it, on desktop only
 function initMiltonSquare() {
     const figure = document.querySelector(".milton-figure");
@@ -586,6 +615,7 @@ initBackToTop();
 initPortfolioIframes();
 initPreviewScale();
 initMiltonSquare();
+initBeforeAfter();
 
 // Gives this site a light scrollbar when it's shown in the portfolio's live preview
 if (window.self !== window.top) document.documentElement.classList.add("in-preview");

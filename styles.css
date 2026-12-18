@@ -1428,6 +1428,86 @@ footer a {
     overflow: hidden;
 }
 
+/* Portfolio: screenshots in a monitor with a phone standing in front */
+.project-mockup {
+    justify-content: center;
+}
+
+.mockup {
+    position: relative;
+    margin-top: 0.5rem;
+}
+
+.mockup-monitor {
+    width: 86%;
+    margin-bottom: 0.6rem; /* Room for the stand's base */
+}
+
+.mockup-screen {
+    padding: 2.2%;
+    border-radius: var(--radius-small);
+    background-color: var(--color-dark);
+    box-shadow: var(--shadow-card);
+}
+
+.mockup-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: top;
+    cursor: zoom-in;
+}
+
+.mockup-screen .mockup-shot {
+    aspect-ratio: 16 / 9;
+    border-radius: 2px;
+}
+
+.mockup-stand {
+    position: relative;
+    width: 11%;
+    aspect-ratio: 1 / 0.9;
+    margin: 0 auto;
+    background: linear-gradient(#0a0a0a, #2a2a2a);
+}
+
+.mockup-stand::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 320%;
+    height: 0.6rem;
+    transform: translateX(-50%);
+    border-radius: 0.35rem 0.35rem 0.15rem 0.15rem;
+    background-color: #1f1f1f;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.35);
+}
+
+.mockup-phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 23%;
+    padding: clamp(0.2rem, 0.5vw, 0.4rem);
+    border-radius: 17% / 8%;
+    background-color: var(--color-dark);
+    box-shadow: var(--shadow-card);
+}
+
+.mockup-phone .mockup-shot {
+    aspect-ratio: 402 / 874;
+    border-radius: 13% / 6%;
+}
+
+.mockup-hint {
+    margin: 0.75rem 0 0;
+    text-align: center;
+    font-size: clamp(0.95rem, 1.1vw, 1rem);
+    opacity: 0.8;
+}
+
 /* Set by script.js when this site is inside its own preview */
 .in-preview {
     background-color: var(--color-cream);
@@ -2562,6 +2642,146 @@ body.landing-page {
     opacity: 0.9;
 }
 
+/* Editing page: drag the line to compare before and after */
+.ba-slider {
+    position: relative;
+    overflow: hidden;
+    cursor: ew-resize;
+    touch-action: pan-y; /* Lets the page still scroll up and down on phones */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.ba-slider img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.ba-slider .ba-before {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.ba-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 3px;
+    margin-left: -1.5px;
+    background-color: var(--color-cream);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+}
+
+.ba-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    width: 3rem;
+    height: 3rem;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background-color: var(--color-orange);
+    box-shadow: var(--shadow-button);
+}
+
+.ba-arrow {
+    width: 0.85rem;
+    height: 0.85rem;
+    color: var(--color-cream);
+}
+
+.ba-arrow--left {
+    transform: scaleX(-1);
+}
+
+.ba-slider:focus-within .ba-knob {
+    outline: 3px solid var(--color-cream);
+    outline-offset: 2px;
+}
+
+.ba-label {
+    position: absolute;
+    top: 0.75rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-small);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--color-cream);
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.ba-label--before {
+    left: 0.75rem;
+}
+
+.ba-label--after {
+    right: 0.75rem;
+}
+
+/* The real slider underneath: hidden, but it still works with the keyboard and screen readers */
+.ba-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pricing-grid.editing-pricing {
+    grid-template-columns: repeat(2, minmax(0, 28rem));
+    margin: 3rem 0;
+}
+
+/* Web pricing: seven cards in rows of 3, 2 and 2 */
+.pricing-grid.web-pricing {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.web-pricing > .pricing-card {
+    grid-column: span 2;
+}
+
+.web-pricing > .pricing-card:nth-child(n + 4) {
+    grid-column: span 3;
+}
+
+@media (max-width: 1100px) {
+    /* Two across, with the one-page site across the top */
+    .pricing-grid.web-pricing {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .web-pricing > .pricing-card,
+    .web-pricing > .pricing-card:nth-child(n + 4) {
+        grid-column: auto;
+    }
+
+    .web-pricing > .pricing-card:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 700px) {
+    /* A third service card stretches across both columns */
+    .service-choice:nth-child(3):last-child {
+        grid-column: 1 / -1;
+    }
+}
+
 .pricing-grid.video-pricing {
     grid-template-columns: minmax(0, 28rem);
     margin: 3rem 0;
@@ -2972,6 +3192,8 @@ body.landing-page {
 
     .pricing-grid,
     .pricing-grid.video-pricing,
+    .pricing-grid.editing-pricing,
+    .pricing-grid.web-pricing,
     .compare-grid,
     .concerns-grid,
     .questions-grid,

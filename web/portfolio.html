@@ -4,7 +4,7 @@
         <title>Web Design Portfolio | Clete Reid, Atlanta Web Developer</title>
         <meta charset="utf-8">
         <meta name="author" content="https://cletereid.com">
-        <meta name="description" content="See live examples of custom websites by Clete Reid, a web developer in the Atlanta, GA area. No templates or page builders.">
+        <meta name="description" content="See examples of custom websites by Clete Reid, a web developer in the Atlanta, GA area. No templates or page builders.">
         <meta name="viewport" content="width=device-width,initial-scale=1.0">
         <meta property="og:title" content="Clete Reid | Portfolio">
         <meta property="og:description" content="Web developer in the Atlanta, GA area building fast, fully custom websites for small businesses and personal projects. No templates or site builders, just clean, custom code.">
@@ -21,8 +21,8 @@
         <link rel="sitemap" type="application/xml" href="/sitemap.xml">
         <link rel="preload" href="https://use.typekit.net/znc4fta.css" as="style">
         <link rel="stylesheet" href="https://use.typekit.net/znc4fta.css">
-        <link href="../styles.css?v=8.8" rel="stylesheet" media="screen">
-        <script src="../script.js?v=4.8" defer></script>
+        <link href="../styles.css?v=9.2" rel="stylesheet" media="screen">
+        <script src="../script.js?v=5.0" defer></script>
     </head>
     <body>
         <a href="#portfolio-main" class="skip-link">Skip to main content</a>
@@ -87,24 +87,31 @@
                             <p class="project-meta">My own site • Atlanta, GA</p>
                         </header>
                         <p class="project-summary">
-                            The site you're on now. Web design, real estate video, photo prints and graphic design each get their own section, but they share one look and one contact form. It runs without a template, a site builder or monthly platform fees.
+                            The site you're on now. Web design, real estate video, photography and graphic design each get their own section, but they share one look and one contact form. It runs without a template, a site builder or monthly platform fees.
                         </p>
                         <ul class="project-details">
-                            <li>Four services under one name, each with its own section</li>
-                            <li>Menus that change to fit the section you're in</li>
-                            <li>Contact form that accepts photos and screens out spam</li>
-                            <li>Online print store with a cart and secure checkout</li>
-                            <li>Designed for phones, tablets and computers</li>
+                            <li>Four services under one name, each with its own section and menu</li>
+                            <li>Online print store with a cart and secure Stripe checkout</li>
+                            <li>Contact form that takes photos, checks each file's real type and uses a hidden honeypot field to catch spam bots</li>
+                            <li>Ready for search: page descriptions, structured business data, a sitemap and link previews</li>
+                            <li>Accessible: semantic HTML, skip links, labeled controls and full keyboard support</li>
+                            <li>Responsive from phones to wide desktop screens</li>
+                            <li>No tracking scripts, analytics or ad cookies</li>
                         </ul>
                     </div>
-                    <div class="project-card square-card project-card--white project-live-preview">
-                        <div class="live-frame" data-show-height="780">
-                            <div class="iframe-loading" aria-hidden="true">
-                                <div class="loading-spinner"></div>
-                                <p class="loading-text">Loading preview...</p>
+                    <div class="project-card square-card project-card--white project-mockup">
+                        <div class="mockup">
+                            <div class="mockup-monitor">
+                                <div class="mockup-screen">
+                                    <img src="../images/portfolio/crm_desktop.webp" data-large="../images/portfolio/crm_desktop_large.webp" width="1600" height="900" alt="Clete Reid Media on a computer: the Web Design page" class="mockup-shot" loading="lazy">
+                                </div>
+                                <div class="mockup-stand" aria-hidden="true"></div>
                             </div>
-                            <iframe src="../" loading="lazy" title="Clete Reid Media Live Preview" class="live-iframe"></iframe>
+                            <div class="mockup-phone">
+                                <img src="../images/portfolio/crm_phone.webp" data-large="../images/portfolio/crm_phone_large.webp" width="402" height="874" alt="Clete Reid Media on a phone: the menu open on the Real Estate Video page" class="mockup-shot" loading="lazy">
+                            </div>
                         </div>
+                        <p class="mockup-hint"><em>Click a screen to enlarge</em></p>
                         <a href="../" target="_blank" rel="noopener noreferrer" class="project-live-link">
                             Visit Live Site <svg class="link-arrow" aria-hidden="true"><use href="../images/icons.svg?v=6#arrow-out"/></svg>
                         </a>
@@ -115,30 +122,70 @@
                     <div class="project-card square-card project-card--white">
                         <header class="project-card-header">
                             <h2>Georgie Harris</h2>
-                            <p class="project-meta">Custom musician website • Atlanta, GA</p>
+                            <p class="project-meta">Musician website • Atlanta, GA</p>
                         </header>
                         <p class="project-summary">
-                            A custom-built musician website featuring a lightweight, bespoke content management system designed specifically for the artist's needs. The CMS allows non-technical updates to site content while keeping the site fast and easy to use. No third-party platforms, themes or page builders involved.
+                            A musician site with its own <a href="cms.html">content management system (CMS)</a>. That's a set of private admin pages where the artist can add upcoming shows, upload photos or videos and change the music, all without touching code or calling a developer. It stays fast because there's no heavy platform underneath.
                         </p>
                         <ul class="project-details">
-                            <li>Custom-built CMS enabling easy content edits</li>
-                            <li>Admin tools for photo uploads, video uploads and audio management</li>
-                            <li>Dynamic show listings with add, edit and remove functionality</li>
-                            <li>Custom front end using semantic HTML and modern CSS for speed and clarity</li>
-                            <li>Fully responsive design optimized for mobile, tablet and desktop</li>
+                            <li>Simple admin pages to add or remove shows and upload photos, videos and music</li>
+                            <li>Uploads checked by file type before they're saved</li>
+                            <li>Content stored in simple data files, so there's no database to maintain</li>
+                            <li>Ready for search: page descriptions, structured data, a sitemap and link previews</li>
+                            <li>Semantic HTML, labeled controls and calmer motion for visitors who prefer less of it</li>
+                            <li>Responsive across phones, tablets and computers</li>
                         </ul>
                     </div>
-                    <div class="project-card square-card project-card--white project-live-preview">
-                        <div class="live-frame">
-                            <div class="iframe-loading" aria-hidden="true">
-                                <div class="loading-spinner"></div>
-                                <p class="loading-text">Loading preview...</p>
+                    <div class="project-card square-card project-card--white project-mockup">
+                        <div class="mockup">
+                            <div class="mockup-monitor">
+                                <div class="mockup-screen">
+                                    <img src="../images/portfolio/gh_desktop.webp" data-large="../images/portfolio/gh_desktop_large.webp" width="1600" height="900" alt="Georgie Harris on a computer: the home page" class="mockup-shot" loading="lazy">
+                                </div>
+                                <div class="mockup-stand" aria-hidden="true"></div>
                             </div>
-                            <iframe src="https://georgiebette.com" loading="lazy" title="Georgie Harris Live Preview" class="live-iframe"></iframe>
+                            <div class="mockup-phone">
+                                <img src="../images/portfolio/gh_phone.webp" data-large="../images/portfolio/gh_phone_large.webp" width="402" height="874" alt="Georgie Harris on a phone: upcoming shows, updated through the CMS" class="mockup-shot" loading="lazy">
+                            </div>
                         </div>
+                        <p class="mockup-hint"><em>Click a screen to enlarge</em></p>
                         <a href="https://georgiebette.com" target="_blank" rel="noopener noreferrer" class="project-live-link">
                             Visit Live Site <svg class="link-arrow" aria-hidden="true"><use href="../images/icons.svg?v=6#arrow-out"/></svg>
                         </a>
+                    </div>
+                </article>
+
+                <article class="portfolio-project">
+                    <div class="project-card square-card project-card--white">
+                        <header class="project-card-header">
+                            <h2>Mama Debbie's Art Emporium</h2>
+                            <p class="project-meta">Small business site • Tucker, GA</p>
+                        </header>
+                        <p class="project-summary">
+                            A site for a local art emporium and the vendors and makers who sell there. The design borrows from the shop's peacock logo, with deep greens, gold trim and floral patterns, and keeps the key details easy to find: how to join, who's selling and where to visit. The screenshots show the site as I delivered it.
+                        </p>
+                        <ul class="project-details">
+                            <li>Design built around the shop's peacock logo</li>
+                            <li>Join page laying out vendor and maker spaces with prices</li>
+                            <li>Built-in map and contact details for visitors</li>
+                            <li>Page descriptions and link previews for search and social</li>
+                            <li>Semantic HTML, descriptive alt text and images that load as you scroll</li>
+                            <li>Responsive across phones, tablets and computers</li>
+                        </ul>
+                    </div>
+                    <div class="project-card square-card project-card--white project-mockup">
+                        <div class="mockup">
+                            <div class="mockup-monitor">
+                                <div class="mockup-screen">
+                                    <img src="../images/portfolio/md_desktop.webp" data-large="../images/portfolio/md_desktop_large.webp" width="1600" height="900" alt="Mama Debbie's Art Emporium on a computer: the home page with the peacock logo" class="mockup-shot" loading="lazy">
+                                </div>
+                                <div class="mockup-stand" aria-hidden="true"></div>
+                            </div>
+                            <div class="mockup-phone">
+                                <img src="../images/portfolio/md_phone.webp" data-large="../images/portfolio/md_phone_large.webp" width="402" height="874" alt="Mama Debbie's Art Emporium on a phone: the address, email link and map" class="mockup-shot" loading="lazy">
+                            </div>
+                        </div>
+                        <p class="mockup-hint"><em>Click a screen to enlarge</em></p>
                     </div>
                 </article>
                 <!-- Future projects: copy this <article class="portfolio-project"> -->
