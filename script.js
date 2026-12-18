@@ -183,7 +183,7 @@ function initNavToggle() {
     });
 }
 
-// Click to enlarge, for the screenshots on the CMS page and the photo in the print popup
+// Click to enlarge, for the CMS screenshots, the portfolio screenshots and the photo in the print popup
 function initLightbox() {
     const images = document.querySelectorAll("#cms-main img.cms-image, #print-image, .mockup-shot");
     if (!images.length) return;
@@ -275,60 +275,6 @@ function initBackToTop() {
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
     toggleVisibility();
-}
-
-function initPortfolioIframes() {
-    const iframes = document.querySelectorAll(".live-iframe");
-
-    iframes.forEach((iframe) => {
-        const loadingIndicator = iframe.previousElementSibling;
-
-        if (!loadingIndicator || !loadingIndicator.classList.contains("iframe-loading")) {
-            return;
-        }
-
-        function handleLoad() {
-            iframe.classList.add("is-loaded");
-            loadingIndicator.classList.add("is-hidden");
-            // Remove after transition completes
-            setTimeout(() => {
-                loadingIndicator.style.display = "none";
-            }, 300);
-        }
-
-        // Check if iframe is already loaded
-        if (iframe.contentDocument && iframe.contentDocument.readyState === "complete") {
-            handleLoad();
-        } else {
-            iframe.addEventListener("load", handleLoad);
-            // Fallback timeout in case load event doesn't fire
-            setTimeout(() => {
-                if (!iframe.classList.contains("is-loaded")) {
-                    handleLoad();
-                }
-            }, 10000);
-        }
-    });
-}
-
-// Shows live previews at a real screen width, shrunk to fit their card (see .live-frame in styles.css)
-function initPreviewScale() {
-    const phoneWidth = 390;
-    const smallScreen = window.matchMedia("(max-width: 961px)");
-
-    const observer = new ResizeObserver((entries) => {
-        entries.forEach(({ target }) => {
-            const frameWidth = target.clientWidth;
-            // data-show-height zooms in on a short page, but keeps that much of its height in view
-            const { showHeight } = target.dataset;
-            const desktopWidth = showHeight ? Math.max(1000, (showHeight * frameWidth) / target.clientHeight) : 1366;
-            const siteWidth = smallScreen.matches ? Math.max(phoneWidth, frameWidth) : desktopWidth;
-            target.style.setProperty("--preview-width", `${siteWidth}px`);
-            target.style.setProperty("--preview-scale", frameWidth / siteWidth);
-        });
-    });
-
-    document.querySelectorAll(".live-frame").forEach((frame) => observer.observe(frame));
 }
 
 // The print popup and cart on the photo prints page.
@@ -528,8 +474,7 @@ function initPrints() {
                 body: new URLSearchParams({ cart: JSON.stringify(cart) }),
             });
             if (!response.ok) throw new Error("Checkout not available");
-            // "top" because Stripe's page can't open inside the portfolio's live preview
-            window.top.location.href = (await response.json()).url;
+            window.location.href = (await response.json()).url;
         } catch {
             setLoading(false);
             const error = document.createElement("p");
@@ -612,10 +557,5 @@ initContactForm();
 initNavToggle();
 initLightbox();
 initBackToTop();
-initPortfolioIframes();
-initPreviewScale();
 initMiltonSquare();
 initBeforeAfter();
-
-// Gives this site a light scrollbar when it's shown in the portfolio's live preview
-if (window.self !== window.top) document.documentElement.classList.add("in-preview");

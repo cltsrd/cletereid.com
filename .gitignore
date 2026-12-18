@@ -1,8 +1,8 @@
 .DS_Store
-logo/
-signature.html
+
+# Logos, source files, originals and old files used outside the site. Never goes live.
+_external/
 
 # Full-size originals that stay on this computer. The site uses the small web copies made from them.
 images/prints/*.jpg
 images/custom/*.jpg
-images/milton_2.jpg
