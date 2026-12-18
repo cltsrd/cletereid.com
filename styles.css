@@ -2035,6 +2035,10 @@ body.landing-page {
     color: var(--color-orange);
 }
 
+.service-choice--orange .service-choice-note {
+    color: var(--color-dark);
+}
+
 .choice-arrow {
     flex-shrink: 0;
     width: 1.5rem;
